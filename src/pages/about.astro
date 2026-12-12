@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import Northwind from "../components/Northwind.astro";
+import { resolution } from "../data/northwind";
 import profileImage from "../assets/images/Alex.jpg";
 
 // ── Proof / Scale Metrics ──
@@ -322,22 +324,6 @@ const highlights = [
 		body: "I volunteered to lead the rollout and wrote the shared instructions, skills and staff guide. Their volunteer platform had no AI integration, so I built OAuth 2.1 connectors on Cloudflare Workers. Staff sign in with Microsoft and confirm each change.",
 	},
 ];
-
-// ── One client, eight names ──
-// EXAMPLE DATA. Northwind Traders is Microsoft's long-standing fictional
-// sample company; every ID below is invented. The table shows the shape of
-// the entity-resolution problem without exposing a real client, a real
-// vendor tenant, or how the production graph is secured.
-const resolution = [
-	{ system: "PSA", id: "29184", name: "Northwind Traders, Inc." },
-	{ system: "RMM", id: "org-0412", name: "NORTHWIND-TRADERS" },
-	{ system: "Documentation", id: "1180457", name: "Northwind Traders" },
-	{ system: "Microsoft 365", id: "6f1c…08e2", name: "northwindtraders.onmicrosoft.com" },
-	{ system: "Endpoint security", id: "grp-77", name: "Northwind" },
-	{ system: "Billing", id: "CUST-00913", name: "NORTHWIND TRADERS INC" },
-	{ system: "Network", id: "site-3", name: "NWT-Main-Office" },
-	{ system: "Voice", id: "nwt", name: "northwind.voice" },
-];
 ---
 
 <Layout
@@ -349,7 +335,7 @@ const resolution = [
 	<main id="main" class="shell pb-20 md:pb-28">
 		<section id="about" class="profile">
 			<div>
-				<h1 class="display">Alex Ivantsov</h1>
+				<h1 class="display">Alex Ivantsov<span class="text-accent">.</span></h1>
 				<p class="mt-4 text-lg md:text-2xl font-medium text-accent text-balance">Operations manager at Umbrella IT Group</p>
 				<p class="mt-6 max-w-[49ch] text-lg md:text-xl leading-relaxed text-muted">
 					I started as a systems engineer at a managed IT provider. Today I lead
@@ -377,7 +363,7 @@ const resolution = [
 			{scaleMetrics.map((metric) => (
 				<div class="flex flex-col">
 					<dt class="mt-3 font-semibold leading-snug">{metric.label}</dt>
-					<dd class="order-first display text-4xl md:text-5xl">{metric.value}</dd>
+					<dd class="order-first display tabular-nums text-4xl md:text-5xl">{metric.value}</dd>
 					<dd class="mt-1 text-sm text-muted">{metric.detail}</dd>
 				</div>
 			))}
@@ -408,19 +394,7 @@ const resolution = [
 				</section>
 
 				<section id="one-record">
-					<div class="flex items-center justify-between gap-6">
-						<h2 class="display">One client, eight names</h2>
-						<svg viewBox="0 0 140 80" fill="none" class="hidden sm:block w-32 shrink-0 text-accent" aria-hidden="true">
-							{resolution.map((_, i) => (
-								<g>
-									<path d={`M6 ${5 + 10 * i} C66 ${5 + 10 * i} 55 40 124 40`} stroke="currentColor" opacity=".55" />
-									<circle cx="6" cy={5 + 10 * i} r="2.5" fill="currentColor" />
-								</g>
-							))}
-							<circle cx="125" cy="40" r="13" stroke="currentColor" opacity=".45" />
-							<circle cx="125" cy="40" r="6" fill="currentColor" />
-						</svg>
-					</div>
+					<h2 class="display">One client, eight names</h2>
 					<p class="prose-measure text-lg leading-relaxed text-muted">
 						The billing system calls a client Northwind Traders Inc. The network
 						tool calls it NWT-Main-Office. An engineer looking at a ticket needs to
@@ -433,37 +407,39 @@ const resolution = [
 						belong to them.
 					</p>
 
-					{/* Keep match criteria private and drop the ID column on phones so
-					    the vendor names stay legible without a sideways scroll. */}
-					<div class="bg-surface rounded-2xl mt-7 p-4 sm:p-7">
-						<table class="w-full text-left text-sm">
-							<caption class="text-left text-muted pb-5">
-								<strong class="text-ink">Example data.</strong> Northwind Traders is a fictional company. All IDs are invented.
-							</caption>
-							<thead>
-								<tr class="text-muted">
-									<th scope="col">System</th>
-									<th scope="col" class="hidden sm:table-cell">ID</th>
-									<th scope="col">Client name</th>
-								</tr>
-							</thead>
-							<tbody>
-								{resolution.map((record) => (
-									<tr>
-										<th scope="row">{record.system}</th>
-										<td class="hidden sm:table-cell text-muted font-mono text-xs">{record.id}</td>
-										<td class="break-words">{record.name}</td>
+					<div class="example bg-surface rounded-2xl mt-8">
+						<Northwind compact />
+						<p class="text-sm text-muted my-6" id="example-note">
+							<strong class="text-ink">Example data.</strong> Northwind Traders is a fictional company. All IDs are invented.
+						</p>
+						<p class="table-hint">Scroll across for all three columns <span aria-hidden="true">→</span></p>
+						<div class="records-table" role="region" aria-label="Northwind Traders records" tabindex="0">
+							<table class="w-full text-left text-sm" aria-label="Names and IDs by system" aria-describedby="example-note">
+								<thead>
+									<tr class="text-muted">
+										<th scope="col">System</th>
+										<th scope="col">ID</th>
+										<th scope="col">Client name</th>
 									</tr>
-								))}
-							</tbody>
-							<tfoot class="text-accent">
-								<tr>
-									<th scope="row">Entity graph</th>
-									<td class="hidden sm:table-cell font-mono text-xs">ent_7f3a91</td>
-									<td class="font-semibold">Northwind Traders</td>
-								</tr>
-							</tfoot>
-						</table>
+								</thead>
+								<tbody>
+									{resolution.map((record) => (
+										<tr>
+											<th scope="row">{record.system}</th>
+											<td class="text-muted font-mono">{record.id}</td>
+											<td>{record.name}</td>
+										</tr>
+									))}
+								</tbody>
+								<tfoot class="text-accent">
+									<tr>
+										<th scope="row">Entity graph</th>
+										<td class="font-mono">ent_7f3a91</td>
+										<td class="font-semibold">Northwind Traders</td>
+									</tr>
+								</tfoot>
+							</table>
+						</div>
 					</div>
 				</section>
 
@@ -477,13 +453,13 @@ const resolution = [
 							</div>
 						))}
 					</div>
-					<a href="/projects" class="link mt-6 inline-block">See the projects</a>
+					<a href="/projects" class="link mt-4 inline-flex items-center min-h-11">See the projects</a>
 				</section>
 
 				<section id="expertise">
 					<h2 class="display">Technical skills</h2>
-					{skillCategories.map((category) => (
-						<details class="border-t border-rule">
+					{skillCategories.map((category, i) => (
+						<details open={i === 0} class="border-t border-rule">
 							<summary>
 								{category.name}
 								<svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -495,7 +471,11 @@ const resolution = [
 								{levels.map((level) => category[level.key].length > 0 && (
 									<div class="sm:grid sm:grid-cols-[6rem_1fr] gap-3">
 										<dt class="font-medium text-accent">{level.label}</dt>
-										<dd class="text-muted leading-relaxed">{category[level.key].join(", ")}</dd>
+										<dd>
+											<ul class="skills">
+												{category[level.key].map(skill => <li>{skill}</li>)}
+											</ul>
+										</dd>
 									</div>
 								))}
 							</dl>
@@ -505,14 +485,15 @@ const resolution = [
 
 				<section id="principles">
 					<h2 class="display">How I think</h2>
-					<div class="space-y-8">
-						{philosophy.map((principle) => (
-							<div>
+					<ol class="principles grid sm:grid-cols-2 gap-x-10 gap-y-8">
+						{philosophy.map((principle, i) => (
+							<li>
+								<span class="font-mono text-accent" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
 								<h3>{principle.headline}</h3>
 								<p class="body-copy">{principle.body}</p>
-							</div>
+							</li>
 						))}
-					</div>
+					</ol>
 				</section>
 
 				<section id="beyond">
@@ -539,6 +520,31 @@ const resolution = [
 	<Footer />
 </Layout>
 
+<script>
+	document.addEventListener("astro:page-load", () => {
+		const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".contents-nav a"));
+		if (!links.length) return;
+		const sections = links.map(link => document.getElementById(link.hash.slice(1))!);
+		const controller = new AbortController();
+		const { signal } = controller;
+		let active = -1;
+		function markCurrent() {
+			// The final section can be too short to reach the top of the viewport.
+			const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
+			let next = sections.length - 1;
+			while (!atEnd && next > 0 && sections[next].getBoundingClientRect().top > innerHeight * .3) next--;
+			if (next === active) return;
+			links[active]?.removeAttribute("aria-current");
+			links[next].setAttribute("aria-current", "location");
+			active = next;
+		}
+		markCurrent();
+		window.addEventListener("scroll", markCurrent, { passive: true, signal });
+		window.addEventListener("resize", markCurrent, { signal });
+		document.addEventListener("astro:before-swap", () => controller.abort(), { once: true });
+	});
+</script>
+
 <style>
 	section {
 		scroll-margin-top: 1rem;
@@ -552,7 +558,7 @@ const resolution = [
 	}
 
 	h1 {
-		font-size: clamp(3rem, 7vw, 6.6rem);
+		font-size: clamp(2.75rem, 7vw, 6.6rem);
 		line-height: 1.02;
 	}
 
@@ -568,20 +574,36 @@ const resolution = [
 	.resume {
 		display: grid;
 		align-items: start;
-		gap: 3rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.5rem;
 		margin-top: clamp(2rem, 6vw, 5rem);
 	}
 
 	.contents-nav {
 		display: flex;
-		flex-wrap: wrap;
-		column-gap: 1.5rem;
+		gap: .55rem;
+		overflow-x: auto;
+		padding: 5px 5px .65rem;
+		margin-inline: -5px;
+		scrollbar-width: thin;
 		color: var(--muted);
 		font-size: 0.95rem;
 	}
 
 	.contents-nav a {
-		padding-block: 0.6rem;
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+		padding-inline: 1rem;
+		border: 1px solid var(--rule);
+		border-radius: 2rem;
+		flex-shrink: 0;
+	}
+
+	.contents-nav [aria-current] {
+		color: var(--accent);
+		background: var(--surface);
+		border-color: currentColor;
 	}
 
 	.contents-nav a:hover,
@@ -589,6 +611,8 @@ const resolution = [
 	details[open] summary {
 		color: var(--accent);
 	}
+
+	.resume .prose-measure { max-width: 56ch; }
 
 	.resume section + section {
 		margin-top: clamp(2.5rem, 5vw, 4rem);
@@ -613,14 +637,38 @@ const resolution = [
 		margin-top: 0.5rem;
 		color: var(--muted);
 		line-height: 1.65;
-		max-width: 70ch;
+		/* Instrument Sans has a wide zero, so 70ch can fit over 90 letters. */
+		max-width: 56ch;
+		font-size: 1.0625rem;
 		text-wrap: pretty;
+	}
+
+	.example { padding: clamp(1rem, 2vw, 2rem); container-type: inline-size; }
+	.table-hint { display: none; }
+	table { min-width: 28rem; }
+	@container (width < 28rem) {
+		.table-hint { display: block; color: var(--accent); font-size: .875rem; }
+	}
+	.records-table { overflow-x: auto; white-space: nowrap; scrollbar-width: thin; }
+	.records-table .font-mono { font-size: .8125rem; }
+	.principles h3 { margin-top: .6rem; }
+	.skills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .4rem; }
+	.skills li {
+		border-radius: .75rem;
+		border: 1px solid var(--rule);
+		color: var(--muted);
+		background: var(--surface);
+		padding: .32rem .7rem;
+		font-size: .925rem;
+		text-wrap: pretty;
+	}
+	@media (min-width: 40rem) {
+		.skills { margin-top: 0; }
 	}
 
 	th, td {
 		padding-block: 0.75rem;
 		border-bottom: 1px solid var(--rule);
-		overflow-wrap: anywhere;
 	}
 
 	th {
@@ -673,15 +721,29 @@ const resolution = [
 
 	@media (min-width: 64rem) {
 		.resume {
-			grid-template-columns: 1fr 2.6fr;
+			grid-template-columns: 1fr 2.8fr;
 			gap: 6%;
 		}
 
 		.contents-nav {
 			flex-direction: column;
-			align-items: flex-start;
+			overflow: visible;
+			margin: 0;
+			padding: 0;
+			gap: 0;
 			border-left: 1px solid var(--rule);
-			padding-left: 1.5rem;
+		}
+
+		.contents-nav a {
+			border: 0;
+			border-left: 3px solid transparent;
+			border-radius: 0;
+			margin-left: -2px;
+		}
+
+		.contents-nav [aria-current] {
+			border-left-color: currentColor;
+			background: linear-gradient(90deg, var(--surface), transparent);
 		}
 	}
 

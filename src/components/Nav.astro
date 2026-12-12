@@ -95,17 +95,18 @@ const links = [
 
 <style>
 	.site-header {
-		--accent: var(--brand-cyan);
 		position: sticky;
 		top: 0;
 		z-index: 50;
-		color: var(--band-ink);
-		background: color-mix(in srgb, var(--band) 95%, transparent);
-		border-bottom: 1px solid rgb(255 255 255 / 8%);
+		color: var(--ink);
+		background: var(--glass);
+		backdrop-filter: blur(12px);
+		border-bottom: 1px solid var(--rule);
 		transition: background .25s;
 	}
 	.overlay { margin-bottom: calc(-1 * var(--header-height)); }
-	:global([data-theme="dark"]) .overlay:not(.scrolled, .open) {
+	.overlay:not(.scrolled, .open) {
+		backdrop-filter: none;
 		background: transparent;
 		border-color: transparent;
 	}
@@ -115,26 +116,26 @@ const links = [
 		grid-template-columns: 1fr auto 1fr;
 		align-items: center;
 	}
-	.logo { display: flex; width: fit-content; }
+	.logo { display: flex; align-items: center; width: fit-content; min-height: 2.75rem; }
 	.controls, nav, .contact {
 		display: flex;
 		align-items: center;
 	}
 	nav { gap: clamp(1.5rem, 3vw, 2.75rem); }
-	nav a, .contact { font-size: .96rem; font-weight: 540; }
+	nav a, .contact { min-width: 2.75rem; min-height: 2.75rem; font-size: .96rem; font-weight: 540; }
 	nav a {
 		position: relative;
-		color: #c4d4e0;
+		color: color-mix(in srgb, var(--ink) 82%, var(--muted));
 		padding-block: .65rem;
 		transition: color .2s;
 	}
-	nav a:hover, nav a[aria-current] { color: var(--band-ink); }
+	nav a:hover, nav a[aria-current] { color: var(--ink); }
 	nav a::after {
 		content: "";
 		position: absolute;
 		inset: auto 0 0;
 		height: 2px;
-		background: var(--brand-cyan);
+		background: var(--accent);
 		transform: scaleX(0);
 		transition: transform .22s;
 	}
@@ -148,18 +149,18 @@ const links = [
 		border-radius: 50%;
 		transition: color .2s, background .2s;
 	}
-	.theme:hover { color: var(--brand-cyan); background: rgb(255 255 255 / 7%); }
+	.theme:hover { color: var(--accent); background: color-mix(in srgb, var(--paper) 38%, transparent); }
 	.sun, :global([data-theme="dark"]) .moon { display: none; }
 	:global([data-theme="dark"]) .sun { display: block; }
 	.contact {
 		gap: .7rem;
 		padding: .64rem 1.08rem;
-		border: 1px solid rgb(216 238 255 / 40%);
+		border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
 		border-radius: 999px;
-		background: rgb(7 14 25 / 32%);
+		background: color-mix(in srgb, var(--paper) 32%, transparent);
 		transition: color .2s, border-color .2s;
 	}
-	.contact:hover { color: var(--brand-cyan); border-color: currentColor; }
+	.contact:hover { color: var(--accent); border-color: currentColor; }
 	.controls .menu, .contact-mobile { display: none; }
 	@media (max-width: 55rem) {
 		.shell { display: flex; justify-content: space-between; }
@@ -174,8 +175,8 @@ const links = [
 			max-height: calc(100dvh - var(--header-height));
 			overflow: auto;
 			padding: .5rem var(--gutter) 1.25rem;
-			border-bottom: 1px solid var(--band-rule);
-			background: var(--band);
+			border-bottom: 1px solid var(--rule);
+			background: var(--paper);
 		}
 		.open nav { display: block; }
 		nav a {
@@ -185,7 +186,7 @@ const links = [
 			padding-block: .88rem;
 			font-size: 1.15rem;
 		}
-		nav a[aria-current] { color: var(--brand-cyan); }
+		nav a[aria-current] { color: var(--accent); }
 		nav a::after { display: none; }
 		nav .contact-mobile { display: flex; }
 	}

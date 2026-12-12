@@ -1,204 +1,175 @@
 ---
 import type { Project } from "../data/projects";
-
 interface Props { art: NonNullable<Project["art"]> }
 const { art } = Astro.props;
+
+const stars = [[87,66,4],[160,94,2],[491,58,3],[600,101,2],[462,126,2],[545,75,6],[52,122,2],[128,41,2]];
+const pines = [[15,274,1.3],[51,281,.85],[84,268,.48],[112,274,.6],[160,278,.42],[491,282,.48],[513,284,.6],[568,258,.73],[592,253,1.1],[627,242,1.45]];
 ---
 
-{/* All three illustrations share one document. Scope paint servers and
-    reusable shapes by project so a gradient never resolves across tiles. */}
-<div class="art" aria-hidden="true">
+<svg class:list={["art", art]} viewBox="0 0 640 320" fill="none" aria-hidden="true">
+	{/* The same lake and tree line at three different hours. */}
+	<defs>
+		<linearGradient id={`${art}-sky`} x2="0" y2="1">
+			<stop stop-color="var(--sky)" />
+			<stop offset="1" stop-color="var(--light)" />
+		</linearGradient>
+		<path id={`${art}-pine`} d="M-2 0v-12l-19 5 14-21-11 4 13-23-7 3 12-34 12 34-7-3 13 23-11-4 15 21-20-5V0Z"/>
+	</defs>
+	<path fill={`url(#${art}-sky)`} d="M0 0H640V320H0Z"/>
+	<g fill="var(--ice)">
+		{stars.map(([x,y,r]) => <path transform={`translate(${x} ${y}) scale(${r})`} d="M0-1.2.23-.2 1 0 .23.2 0 1.2-.23.2-1 0-.23-.2Z"/>)}
+	</g>
+	<path fill="var(--haze)" d="M0 130h122l-21-5-18-1-10-6-30-1-15 7-28 3ZM402 103h166l-26-4-17-2-13-5-34 2-12 6Z"/>
+	<path fill="var(--far)" d="M0 155 38 123 97 182 147 173 245 206 330 166 421 202 492 153 536 176 611 120 640 144V320H0Z"/>
+	<path fill="var(--mid)" d="M0 173 75 197 123 146 143 139 159 119 215 183 296 225 464 184 508 155 552 197 580 181 640 145V320H0Z"/>
+	<path fill="var(--haze)" d="M104 166 123 146 143 139 159 119 215 183 177 159 180 174 156 146 139 160 143 149ZM472 179l36-24 44 42-42-27-9 9 2-7Z"/>
+	<path fill="var(--deep)" d="M0 183 68 205 130 187 231 225 316 230 411 212 503 221 558 199 640 187V320H0Z"/>
+	<path fill="var(--mid)" d="M0 234H640V320H0Z"/>
+	<path stroke="var(--light)" stroke-width="2" opacity=".65" d="M54 244h99m12 19h47m-3 20h77m174-39h66m-120 33h70m-175 15h76m63-34h66"/>
+	<g fill="var(--forest)">
+		{pines.map(([x,y,s]) => <use href={`#${art}-pine`} transform={`translate(${x} ${y}) scale(${s})`} />)}
+		<path d="M0 229 92 257 134 262 192 279 325 292 425 285 555 244 640 220V320H0Z"/>
+	</g>
+
 	{art === "terminal" && (
-		<svg viewBox="0 0 640 320" fill="none">
-			<defs>
-				<radialGradient id="m365-sky">
-					<stop stop-color="#044596" />
-					<stop offset="1" stop-color="#04132c" />
-				</radialGradient>
-				<radialGradient id="m365-pool">
-					<stop stop-color="#36e1ff" />
-					<stop offset="1" stop-color="#067eff" stop-opacity="0" />
-				</radialGradient>
-				<linearGradient id="m365-face" x2=".8" y2="1">
-					<stop stop-color="#1675e6" />
-					<stop offset=".5" stop-color="#073898" />
-					<stop offset="1" stop-color="#00c8ff" />
-				</linearGradient>
-				<linearGradient id="m365-wall">
-					<stop stop-color="#3afaff" />
-					<stop offset=".07" stop-color="#004cb4" />
-					<stop offset=".42" stop-color="#039dff" />
-					<stop offset=".5" stop-color="#c6ffff" />
-					<stop offset=".57" stop-color="#058dfd" />
-					<stop offset=".94" stop-color="#023487" />
-					<stop offset="1" stop-color="#31deff" />
-				</linearGradient>
-				<pattern id="m365-grid" width="88" height="44" patternUnits="userSpaceOnUse">
-					<path d="M0 22 44 0 88 22 44 44Z" stroke="#4a9fff" stroke-opacity=".18" />
-				</pattern>
-				<g id="m365-board">
-					<path d="M174 188 96 149H33L0 132M200 211H91L0 165M226 228H158L57 279H0M267 233 92 321M283 254 191 300V320M122 183H88L0 139M154 254 21 320" stroke="#1678da" stroke-width="2" />
-					<path d="M227 199H122L80 178H16M236 238H172L95 276M184 295 257 259" stroke="#59d8ff" stroke-width="2" />
-					<g fill="#5ddfff">
-						<circle cx="16" cy="178" r="4" /><circle cx="95" cy="276" r="4" /><circle cx="184" cy="295" r="4" />
-					</g>
-					<g fill="#158bff">
-						<circle cx="96" cy="149" r="4" /><circle cx="122" cy="183" r="4" /><circle cx="154" cy="254" r="4" />
-					</g>
-				</g>
-				<g id="m365-plate" stroke-linejoin="round">
-					<path d="M174 105v19q0 6 12 12l117 57q17 8 34 0l117-57q12-6 12-12v-19" fill="url(#m365-wall)" stroke="#35d6ff" stroke-width="2" />
-					<path d="M186 94 303 37q17-8 34 0l117 57q24 12 0 24l-117 57q-17 8-34 0l-117-57q-24-12 0-24Z" fill="url(#m365-face)" stroke="#6beaff" stroke-width="2.5" />
-					<path d="M214 132 303 175q17 8 34 0l89-43" stroke="#d9ffff" stroke-width="3.5" />
-					<path d="m197 106 123-60 123 60-123 60Z" stroke="#88eaff" stroke-opacity=".5" stroke-width="1.5" />
-				</g>
-			</defs>
-			<path fill="url(#m365-sky)" d="M0 0h640v320H0z" />
-			<path fill="url(#m365-grid)" d="M0 0h640v320H0z" />
-			<ellipse cx="320" cy="244" rx="220" ry="87" fill="url(#m365-pool)" />
-			<use href="#m365-board" />
-			<use href="#m365-board" transform="translate(640 0) scale(-1 1)" />
-			<use href="#m365-plate" y="84" />
-			<use href="#m365-plate" y="42" class="lift" />
-			<g class="rise">
-				<use href="#m365-plate" />
-				<path d="m279 83 36 23-36 23m51 0h40" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" />
+		<g>
+			<rect x="236" y="44" width="239" height="155" rx="12" fill="var(--mid)" stroke="var(--light)" stroke-width="3"/>
+			<path d="M263 65h180m-59 22h60m-53 17h31" stroke="var(--ice)" stroke-width="5" stroke-linecap="round"/>
+			<g class="middle">
+				<rect x="202" y="78" width="239" height="155" rx="12" fill="var(--deep)" stroke="var(--light)" stroke-width="3"/>
+				<path d="M227 98h163m11 36h21m-21 19h21m-21 19h21" stroke="var(--light)" stroke-width="5" stroke-linecap="round"/>
 			</g>
-		</svg>
+			<g class="front">
+				<rect x="166" y="112" width="240" height="156" rx="12" fill="var(--forest)" stroke="var(--ice)" stroke-width="3"/>
+				<path d="M168 147v-23a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v23Z" fill="var(--light)"/>
+				<path d="M404 147 268 266h126a10 10 0 0 0 10-10Z" fill="var(--deep)"/>
+				{[188,204,220].map(x => <circle cx={x} cy="131" r="4.3" fill="var(--forest)"/>)}
+				<path d="m233 179 39 28-39 28" stroke="var(--ice)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+				<path class="prompt" d="M291 232h46" stroke="var(--light)" stroke-width="11" stroke-linecap="round"/>
+			</g>
+		</g>
 	)}
 
 	{art === "egg" && (
-		<svg viewBox="0 0 640 320" fill="none">
-			<defs>
-				<radialGradient id="hatch-sky">
-					<stop stop-color="#cd61ff" />
-					<stop offset=".47" stop-color="#561798" />
-					<stop offset="1" stop-color="#160c37" />
-				</radialGradient>
-				<radialGradient id="hatch-light">
-					<stop stop-color="#fff" />
-					<stop offset=".22" stop-color="#ffebff" />
-					<stop offset=".45" stop-color="#ef82ff" stop-opacity=".86" />
-					<stop offset="1" stop-color="#de33ff" stop-opacity="0" />
-				</radialGradient>
-				<linearGradient id="hatch-lid" x2="0" y2="1">
-					<stop stop-color="#ebcfff" />
-					<stop offset="1" stop-color="#7636ed" />
-				</linearGradient>
-				<linearGradient id="hatch-shell" x2="0" y2="1">
-					<stop stop-color="#e782ff" />
-					<stop offset="1" stop-color="#4114a0" />
-				</linearGradient>
-				<path id="hatch-star" d="M0-10 2-2 9 0 2 2 0 10-2 2-9 0-2-2Z" fill="#f8d7ff" />
-				<g id="hatch-shard">
-					<path d="M0 0 21 10 6 36Z" fill="#df9cff" />
-					<path d="M0 0 21 10 7 12Z" fill="#fbf1ff" />
-					<path d="M6 36 7 12 21 10Z" fill="#923cff" />
-				</g>
-			</defs>
-			<path fill="url(#hatch-sky)" d="M0 0h640v320H0z" />
-			<g fill="#e8b6ff">
-				<use href="#hatch-star" x="116" y="135" /><use href="#hatch-star" x="477" y="70" />
-				<use href="#hatch-star" x="387" y="32" /><use href="#hatch-star" x="212" y="176" />
-				<circle cx="88" cy="73" r="2" /><circle cx="248" cy="87" r="2" /><circle cx="143" cy="174" r="2" />
-				<circle cx="443" cy="144" r="3" /><circle cx="515" cy="163" r="2" /><circle cx="553" cy="100" r="2" />
-				<circle cx="291" cy="28" r="2" /><circle cx="156" cy="41" r="2" /><circle cx="422" cy="69" r="2" />
+		<g>
+			<ellipse cx="320" cy="277" rx="108" ry="8" fill="var(--forest)" opacity=".65"/>
+			<path fill="var(--deep)" d="M243 135 311 75 398 125 402 186 304 207 237 175Z"/>
+			<path fill="var(--ice)" d="m321 121 4 12 11 4-11 3-4 12-4-12-11-3 11-4ZM279 144l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+			<g class="front">
+				<path fill="var(--light)" d="M229 137Q241 79 279 48L302 36 323 33 353 40Q394 61 410 137L375 115 353 148 314 117 291 145 260 113Z"/>
+				<path fill="var(--ice)" d="M229 137Q241 79 279 48L302 36 323 33 294 62 260 113Z"/>
+				<path fill="var(--mid)" d="M291 145 294 62 323 33 314 117ZM314 117 353 40 375 115 353 148Z"/>
+				<path fill="var(--deep)" d="M375 115 353 40Q394 61 410 137ZM260 113 294 62 291 145Z"/>
+				<path stroke="var(--ice)" stroke-width="3" d="m229 137 31-24 31 32 23-28 39 31 22-33 35 22"/>
 			</g>
-			<path d="m0 169 67 41 43-11 76 36 95-31 111 26 83-26 38 10 77-45 50 18v133H0Z" fill="#492183" />
-			<path d="m0 184 64 30 14-6 69 33 122-20 89 40 82-34 68 4 98-45 34 12v122H0Z" fill="#2b105d" />
-			<path d="M0 206 104 246 158 262 271 253 368 253 452 262 554 229 640 208V320H0Z" fill="#100c2d" />
-			<ellipse cx="320" cy="276" rx="190" ry="37" fill="url(#hatch-light)" opacity=".72" />
-			<g class="rise">
-				<use href="#hatch-shard" transform="translate(202 87) rotate(-32)" />
-				<use href="#hatch-shard" transform="translate(251 32) rotate(18) scale(.7)" />
-				<use href="#hatch-shard" transform="translate(437 111) rotate(-141) scale(.83)" />
-				<use href="#hatch-shard" transform="translate(471 185) rotate(80) scale(.59)" />
-				<path d="M229 135 244 97 270 61 298 40 320 35 342 40 370 61 396 97 411 135 378 115 353 147 315 113 276 141 252 115Z" fill="url(#hatch-lid)" stroke="#ffdfff" stroke-width="3" stroke-linejoin="round" />
-				<path d="M229 135 270 61 252 115ZM276 141 281 85 315 113ZM342 40 370 61 359 84Z" fill="#8345ed" />
-				<path d="M244 97 270 61 298 40 281 85ZM281 85 320 35 315 113Z" fill="#eacaff" />
-				<path d="M252 115 281 85 276 141ZM315 113 359 84 353 147ZM359 84 396 97 411 135 378 115Z" fill="#5523bb" />
-				<path d="M320 35 342 40 359 84 315 113Z" fill="#a978fc" />
-				<path d="M229 135 252 115 276 141 315 113 353 147 378 115 411 135" stroke="#fff2ff" stroke-width="4" />
+			<path fill="var(--mid)" d="M225 180 260 148 289 183 318 152 352 182 377 150 415 176Q417 250 345 272L316 276 287 270Q230 251 225 180Z"/>
+			<path fill="var(--light)" d="M225 180 260 148 289 183 318 152 299 219 249 210Z"/>
+			<path fill="var(--ice)" d="M225 180 260 148 249 210Z"/>
+			<path fill="var(--deep)" d="M318 152 352 182 345 217 316 276 299 219ZM415 176 377 150 389 233Q415 213 415 176Z"/>
+			<path fill="var(--forest)" d="m345 217 44 16Q368 272 316 276ZM389 233 377 150 352 182Z"/>
+			<path fill="var(--mid)" d="m249 210 50 9 17 57-29-6Z"/>
+			<path fill="var(--deep)" d="M225 180 249 210 287 270Q230 251 225 180Z"/>
+			<path stroke="var(--ice)" stroke-width="3" d="m225 180 35-32 29 35 29-31 34 30 25-32 38 26"/>
+			<g class="shards" fill="var(--light)">
+				<path d="M204 141 184 114 211 118ZM427 95 450 83 437 109ZM387 42 401 26 406 48Z"/>
+				<path fill="var(--ice)" d="M204 141 184 114 202 122ZM427 95 450 83 437 96ZM387 42 401 26 397 40Z"/>
 			</g>
-			<path d="M224 169 249 145 274 172 313 145 354 178 382 147 416 169 414 206 397 242 365 269 320 281 275 269 243 242 226 206Z" fill="url(#hatch-shell)" stroke="#cc87ff" stroke-width="3" />
-			<path d="M224 169 274 172 249 211ZM243 242 249 211 275 269ZM354 178 382 147 398 203Z" fill="#ae54ff" />
-			<path d="M224 169 249 145 274 172ZM249 211 274 172 286 217ZM313 145 354 178 315 201Z" fill="#ffd6ff" />
-			<path d="M226 206 224 169 249 211 243 242ZM286 217 315 201 313 145 274 172ZM398 203 416 169 414 206 397 242 365 269Z" fill="#6823d0" />
-			<path d="M249 211 286 217 320 281 275 269ZM315 201 354 178 342 227 320 281ZM398 203 365 269 342 227Z" fill="#411296" />
-			<path d="M342 227 365 269 320 281ZM354 178 398 203 342 227Z" fill="#241074" />
-			<path d="M224 169 249 145 274 172 313 145 354 178 382 147 416 169" stroke="#ffecff" stroke-width="5" />
-			<ellipse cx="320" cy="144" rx="120" ry="40" fill="url(#hatch-light)" opacity=".75" />
-			<circle cx="320" cy="143" r="48" fill="url(#hatch-light)" />
-			<use href="#hatch-star" x="320" y="143" />
-		</svg>
+		</g>
 	)}
 
 	{art === "servers" && (
-		<svg viewBox="0 0 640 320" fill="none">
-			<defs>
-				<radialGradient id="lab-sky" cx=".51" cy=".44" r=".63">
-					<stop stop-color="#c4541e" />
-					<stop offset=".5" stop-color="#582519" />
-					<stop offset="1" stop-color="#1a1119" />
-				</radialGradient>
-				<linearGradient id="lab-lid" x2=".85" y2=".9">
-					<stop stop-color="#964126" />
-					<stop offset=".6" stop-color="#4d2a29" />
-					<stop offset="1" stop-color="#251f2a" />
-				</linearGradient>
-				<linearGradient id="lab-front" x2="0" y2="1">
-					<stop stop-color="#402827" />
-					<stop offset="1" stop-color="#170f1b" />
-				</linearGradient>
-				<linearGradient id="lab-led" x2="0" y2="1">
-					<stop stop-color="#ed6320" />
-					<stop offset=".7" stop-color="#ffd988" />
-					<stop offset="1" stop-color="#ff8d2e" />
-				</linearGradient>
-				<g id="lab-unit" stroke-linejoin="round">
-					<path d="M178 78 297 29 462 78 343 127Z" stroke="#ffa654" stroke-width="2.2" fill="url(#lab-lid)" />
-					<path d="M343 127 462 78V122L343 171Z" fill="#170f1a" stroke="#ba5428" stroke-width="2" />
-					<path d="M178 78 343 127V171L178 122Z" fill="url(#lab-front)" stroke="#f98637" stroke-width="2" />
-					<g transform="matrix(1 .297 0 1 178 78)">
-						<rect x="11" y="8" width="93" height="28" rx="3" fill="#0a0a16" stroke="#8a4330" stroke-width="1.5" />
-						<path d="M18 12v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20" stroke="url(#lab-led)" stroke-width="4" />
-						<path d="M117 16h5m8 0h5m8 0h5" stroke="#ffdd8e" stroke-width="5" stroke-linecap="round" />
-						<path d="M116 29h33" stroke="#0c0a13" stroke-width="7" />
+		<g>
+			<path d="M199 250h244v18H199Z" fill="var(--forest)"/>
+			{[0,1,2].map(i => (
+				<g transform={`translate(0 ${202 - i * 65})`}>
+					<g class:list={{ front: i === 2, middle: i === 1 }}>
+						<path fill="var(--light)" d="M193 0 224-20H420L447 0Z"/>
+						<rect x="192" width="256" height="59" rx="5" fill="var(--forest)" stroke="var(--light)" stroke-width="3"/>
+						<path fill="var(--deep)" d="M198 3H374L320 56H198Q195 56 195 52V7Q195 3 198 3Z"/>
+						{[0,1,2,3].map(j => (
+							<g transform={`translate(${211 + j * 37} 12)`}>
+								<rect width="29" height="35" rx="3" fill="var(--mid)" />
+								<path d="M7 6v22m7-22v22m7-22v22" stroke="var(--forest)" stroke-width="3"/>
+							</g>
+						))}
+						<path d="M378 31h20" stroke="var(--light)" stroke-width="5"/>
+						<circle cx="421" cy="31" r="8" fill="var(--ice)" />
 					</g>
-					<path transform="matrix(1 -.412 0 1 343 127)" d="M15 14h89M15 22h89M15 30h89" stroke="#693124" stroke-width="2" />
 				</g>
-			</defs>
-			<path fill="url(#lab-sky)" d="M0 0h640v320H0z" />
-			<g stroke="#9a4a33" stroke-width="1.5" opacity=".54">
-				<path d="M0 134 523 320M0 180 391 320M0 226 269 320M0 272 145 320M105 124 640 315M230 121 640 267M640 133 117 320M640 179 249 320M640 225 370 320M640 271 496 320M533 124 0 315M408 121 0 267" />
-			</g>
-			<path d="M-10 157C90 157 98 210 245 172M-10 179C90 179 98 232 245 194M421 107C576 107 492 185 655 185M421 134C560 134 486 205 655 205M421 161C544 161 480 225 655 225" stroke="#140f1b" stroke-width="13" />
-			<path d="M-10 153C90 153 98 206 245 168M-10 175C90 175 98 228 245 190M421 103C576 103 492 181 655 181M421 130C560 130 486 201 655 201M421 157C544 157 480 221 655 221" stroke="#ff9238" stroke-width="4" />
-			<path d="M157 231 295 173 481 231 343 296Z" fill="#100e18" opacity=".7" />
-			<use href="#lab-unit" y="106" />
-			<use href="#lab-unit" y="53" class="lift" />
-			<g class="rise">
-				<use href="#lab-unit" />
-				<path d="m248 77 72-30 69 21-72 29Z" fill="#1c1823" />
-				<path d="m261 77 59-24m-47 28 59-24m-47 28 59-24m-47 27 59-24m-47 28 59-24" stroke="#714237" stroke-width="3" />
-			</g>
-		</svg>
+			))}
+		</g>
 	)}
-</div>
+</svg>
 
 <style>
 	.art {
+		--sky: #8dd4f6;
+		--light: #83e1fe;
+		--far: #67a8d9;
+		--mid: #348abb;
+		--deep: #185681;
+		--forest: #0c354f;
+		--ice: #edffff;
+		--haze: #def9ff;
+		width: 100%;
 		aspect-ratio: 2;
-		overflow: hidden;
 		border-radius: 1rem;
-		background: var(--surface);
-		outline: 1px solid rgb(255 255 255 / 10%);
-		outline-offset: -1px;
+		border: 1px solid var(--rule);
 	}
-	svg { display: block; width: 100%; }
+	.egg {
+		--sky: #c3b7f9;
+		--light: #e6c4ff;
+		--far: #ae89e8;
+		--mid: #9561ce;
+		--deep: #623f9d;
+		--forest: #39265f;
+		--ice: #fff6e9;
+		--haze: #fee2ff;
+	}
+	.servers {
+		--sky: #ffc08c;
+		--light: #ffd286;
+		--far: #eb9857;
+		--mid: #c96a39;
+		--deep: #884136;
+		--forest: #432834;
+		--ice: #fff8cc;
+		--haze: #ffe5c9;
+	}
+	:global([data-theme="dark"]) .terminal {
+		--sky: #062442;
+		--light: #67e1f6;
+		--far: #307da1;
+		--mid: #13658e;
+		--deep: #0c395e;
+		--forest: #051c35;
+		--haze: #66b9de;
+	}
+	:global([data-theme="dark"]) .egg {
+		--sky: #231747;
+		--light: #d1a5ff;
+		--far: #8659c8;
+		--mid: #7c4bc0;
+		--deep: #492e86;
+		--forest: #23184b;
+		--haze: #bd92f3;
+	}
+	:global([data-theme="dark"]) .servers {
+		--sky: #371f37;
+		--light: #ffba65;
+		--far: #b95e44;
+		--mid: #a54d2b;
+		--deep: #64303a;
+		--forest: #301e30;
+		--haze: #ffae7b;
+	}
 	@media (prefers-reduced-motion: no-preference) {
-		.lift, .rise { transition: transform .45s cubic-bezier(.2,.7,.25,1); }
-		:global(a:is(:hover, :focus-visible)) .lift { transform: translateY(-7px); }
-		:global(a:is(:hover, :focus-visible)) .rise { transform: translateY(-14px); }
+		.front, .middle, .shards, .prompt { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+		:global(.project:is(:hover, :focus-within)) .front { transform: translateY(-12px); }
+		:global(.project:is(:hover, :focus-within)) .middle { transform: translateY(-6px); }
+		:global(.project:is(:hover, :focus-within)) .terminal .front { transform: translate(-10px, 10px); }
+		:global(.project:is(:hover, :focus-within)) .prompt { transform: translateX(12px); }
+		:global(.project:is(:hover, :focus-within)) .shards { transform: translateY(-19px); }
 	}
 </style>

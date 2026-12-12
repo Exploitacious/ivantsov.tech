@@ -1,0 +1,55 @@
+---
+interface Props { cabin?: boolean }
+const { cabin } = Astro.props;
+const trees = [[7, 197, .35],[65, 192, .5],[95, 193, .4],[114, 194, .72],[181, 199, .36],
+	[256, 202, .35],[296, 209, .55],[347, 213, .45],[384, 218, .58],[403, 225, .82],
+	[441, 230, .4],[587, 203, .56],[602, 202, .87],[665, 183, .74],[706, 176, 1.08],[759, 179, 1.35],[794, 159, .64]];
+---
+
+<svg class="ridge" viewBox="0 0 800 238" fill="none" aria-hidden="true">
+	<defs>
+		<path id="ridge-fir" d="M-3 0v-10l-24 5 19-25-13 4 14-22-9 3 12-21-6 2 10-35 11 36-7-3 13 21-9-3 17 22-13-4 19 25-28-5V0Z" />
+	</defs>
+	<circle cx="585" cy="61" r="58" fill="var(--sun)" opacity=".12"/>
+	<circle cx="585" cy="61" r="34" fill="var(--sun)"/>
+	<path d="M495 96h143l-28-5-46-1-9-4-38 4ZM669 50h89l-21-4-43-2Z" fill="var(--sun)" opacity=".7"/>
+	<path d="M0 193 131 100 187 127 252 84 340 137 408 107 486 137 625 80 660 103 732 58 800 92V238H0Z" fill="var(--far)"/>
+	<path d="M0 178 182 138 238 159 302 108 320 110 370 64 382 63 411 27 441 60 450 62 476 99 501 91 538 125 572 141 638 128 743 89 800 82V238H0Z" fill="var(--mountain)"/>
+	<path d="M0 178 182 138 238 159 302 108 320 110 370 64 382 63 411 27 387 83 393 76 371 110 376 110 327 150 249 188 0 201Z" fill="var(--shadow)"/>
+	<path d="m411 27 30 33 9 2 26 37 25-8 37 34-37-21-28 12-12-18 5 14-35-36-4 9-11-32-11 9 3-12-23 22ZM343 90l27-26 12-1-8 11-8-1Z" fill="var(--snow)"/>
+	<path d="M0 157 111 132 253 155 367 182 505 143 535 161 654 121 743 125 800 92V238H0Z" fill="var(--shadow)"/>
+	{cabin && (
+		<g transform="translate(521 94)">
+			<path d="M-57 100 0 0 67 8 117 93 47 100Z" fill="var(--forest)"/>
+			<path d="M4 4 66 10 114 92 52 98Z" fill="var(--shadow)"/>
+			<path d="M-57 100 0 0 67 8 117 93M0 0l54 98" stroke="var(--snow)" stroke-width="2"/>
+			<path d="M0 14 42 95H-47Z" fill="#ffa855"/>
+			<path d="M0 20 24 94h-54Z" fill="#ffdc86"/>
+			<path d="M0 14v83M-19 49v47m38 0V49M-31 68h62M45 36V2h8v46Z" stroke="var(--forest)" stroke-width="3"/>
+		</g>
+	)}
+	<path d="M0 160 139 182 212 171 319 194 392 210 506 188 619 185 800 133V238H0Z" fill="var(--forest)"/>
+	{trees.map(([x,y,s]) => <use href="#ridge-fir" fill="var(--forest)" transform={`translate(${x} ${y}) scale(${s})`}/>)}
+</svg>
+
+<style>
+	.ridge {
+		--sun: #ffd389;
+		--snow: #f4fdff;
+		--far: #bed9eb;
+		--mountain: #7fb2ce;
+		--shadow: #5281a5;
+		--forest: #1b4666;
+		display: block;
+		width: 100%;
+		mask-image: linear-gradient(90deg, transparent, black 42%);
+	}
+	:global([data-theme="dark"]) .ridge {
+		--sun: #dcffff;
+		--snow: #97e4f6;
+		--far: #1b587a;
+		--mountain: #14648a;
+		--shadow: #0b385d;
+		--forest: #05182d;
+	}
+</style>

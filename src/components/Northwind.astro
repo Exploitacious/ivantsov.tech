@@ -1,0 +1,207 @@
+---
+import { resolution } from "../data/northwind";
+interface Props { compact?: boolean }
+const { compact } = Astro.props;
+
+// Paths share their coordinates with the eight evenly spaced chip centers.
+// On phones, route each pair down the center gutter to the same compass.
+const lines = resolution.map((_, i) => {
+	const y = 20 + i * 40;
+	const row = Math.floor(i / 2);
+	const sign = i % 2 === 0 ? -1 : 1;
+	const lane = 50 + sign * (6 + row * 10);
+	return {
+		wide: `M0 ${y} C145 ${y} 154 ${160 + (y - 160) * .22} 300 160`,
+		narrow: `M${50 + sign * 50} ${30 + row * 60} Q${lane} ${30 + row * 60} ${lane} ${54 + row * 60} V241 Q${lane} 277 50 300`,
+	};
+});
+---
+
+<div class="northwind" role="img" aria-label="Eight system records, including PSA 29184 and RMM NORTHWIND-TRADERS, point to one fictional client, Northwind Traders.">
+	<div class:list={["diagram", { compact }]} aria-hidden="true">
+		<div class="records font-mono">
+			{resolution.map(record => (
+				<div class="record">
+					<span>{record.short ?? record.system}</span>
+					{record.showName ? record.name : record.id}
+				</div>
+			))}
+		</div>
+		<div class="paths">
+			{(["wide", "narrow"] as const).map(layout => (
+				<svg class={layout} viewBox={layout === "wide" ? "0 0 300 320" : "0 0 100 300"} preserveAspectRatio="none" fill="none">
+					{lines.map((line, i) => (
+						<path d={line[layout]} pathLength="1" style={`animation-delay:${i * 60}ms`}/>
+					))}
+				</svg>
+			))}
+		</div>
+		<div class="result">
+			<svg viewBox="-62 -62 124 124" fill="none">
+				<circle r="59" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="1 5"/>
+				<circle r="47" stroke="currentColor" stroke-opacity=".36"/>
+				<circle r="36" fill="var(--paper)" stroke="currentColor" stroke-width="1.5" />
+				<path d="M0 -28 6 -6 23 0 6 6 0 28 -6 6 -23 0 -6 -6Z" fill="currentColor"/>
+				<path d="M0 0V-28L6-6ZM0 0H23L6 6ZM0 0V28L-6 6ZM0 0H-23L-6-6Z" fill="var(--paper)" opacity=".55"/>
+				<circle r="4" fill="var(--paper)"/>
+				<circle cy="-47" r="3" fill="currentColor"/>
+			</svg>
+			<strong>Northwind Traders</strong>
+		</div>
+	</div>
+</div>
+
+<script>
+	document.addEventListener("astro:page-load", () => {
+		const diagram = document.querySelector(".diagram");
+		if (!diagram || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		const observer = new IntersectionObserver(async ([entry]) => {
+			if (!entry.isIntersecting) return;
+			observer.disconnect();
+			diagram.classList.replace("waiting", "draw");
+			// Resizing or printing can re-create SVG renderers. Remove the
+			// animation once it finishes so the links never start over.
+			const drawing = diagram.getAnimations({ subtree: true });
+			await Promise.allSettled(drawing.map(animation => animation.finished));
+			diagram.classList.remove("draw");
+		}, { rootMargin: "0px 0px -4% 0px" });
+		// Keep the completed diagram visible without JS, when printing and
+		// when the visitor switches to reduced motion before scrolling here.
+		diagram.classList.add("waiting");
+		observer.observe(diagram);
+		document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
+	});
+</script>
+
+<style>
+	.northwind { container-type: inline-size; }
+	.diagram {
+		--height: 21rem;
+		--radius: 6rem;
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		grid-template-columns: clamp(14rem, 38%, 16.5rem) 1fr calc(2 * var(--radius));
+		align-items: center;
+	}
+	.compact { --height: 17.5rem; }
+	.diagram::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: radial-gradient(var(--muted) .8px, transparent 1px) center / 16px 16px;
+		mask-image: radial-gradient(ellipse at 65% 50%, black, transparent 73%);
+		opacity: .23;
+	}
+	.records {
+		display: grid;
+		grid-auto-rows: 1fr;
+		align-items: center;
+		height: var(--height);
+		font-size: clamp(.75rem, 2cqi, .875rem);
+	}
+	.record {
+		display: flex;
+		align-items: center;
+		position: relative;
+		height: 80%;
+		background: var(--paper);
+		border-radius: .5rem;
+		border: 1px solid var(--rule);
+		padding-inline: .8rem;
+	}
+	.record span { color: var(--accent); }
+	.record span::after { content: "·"; color: var(--muted); margin-inline: .55em; }
+	.record::after {
+		content: "";
+		position: absolute;
+		right: -4px;
+		background: var(--accent);
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+	}
+	.paths {
+		height: var(--height);
+		margin-right: calc(-1 * var(--radius));
+	}
+	.paths svg { width: 100%; height: 100%; }
+	.narrow { display: none; }
+	.paths path {
+		stroke: var(--accent);
+		stroke-opacity: .68;
+		stroke-width: 1.5;
+	}
+	.result {
+		position: relative;
+		display: grid;
+		place-items: center;
+		color: var(--accent);
+	}
+	.result svg {
+		width: 7.75rem;
+		background: radial-gradient(closest-side, color-mix(in srgb, currentColor 55%, transparent), transparent);
+	}
+	.result strong {
+		position: absolute;
+		top: 100%;
+		font-size: 1.25rem;
+		color: var(--ink);
+		font-weight: 620;
+		letter-spacing: -.02em;
+	}
+	@media screen and (prefers-reduced-motion: no-preference) {
+		.waiting .paths { visibility: hidden; }
+		.draw .paths path { animation: connect .85s cubic-bezier(.3,0,.25,1) backwards; }
+		.draw .result svg { animation: settle .55s .65s ease-out backwards; }
+	}
+	/* Keep normalized dash lengths in SVG coordinates. A non-scaling
+	   stroke would leave a gap on wide, stretched paths in Chromium. */
+	@keyframes connect {
+		from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+		to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+	}
+	@keyframes settle { from { transform: scale(.8); opacity: .5; } }
+	@container (max-width: 32rem) {
+		.diagram {
+			--height: 15rem;
+			--gap: 3.5rem;
+			grid-template-columns: 1fr;
+			padding-bottom: 2rem;
+		}
+		.records { grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: var(--gap); }
+		.record {
+			flex-direction: column;
+			align-items: start;
+			justify-content: center;
+			padding-inline: .55rem;
+			font-size: clamp(.6rem, 3.45cqi, .82rem);
+			letter-spacing: -.02em;
+			white-space: nowrap;
+		}
+		.record span::after { content: none; }
+		.record:nth-child(even)::after { left: -4px; }
+		.paths {
+			position: absolute;
+			top: 0;
+			justify-self: center;
+			width: var(--gap);
+			margin: 0;
+			height: calc(var(--height) * 1.25);
+		}
+		.wide { display: none; }
+		.narrow { display: block; }
+		.narrow path { stroke-width: 2.25; }
+		.result { margin-top: .5rem; }
+		.result svg { width: 6.5rem; }
+	}
+	@container (max-width: 20rem) {
+		.diagram { --gap: 2.75rem; }
+		.record { padding-inline: .36rem; }
+	}
+	@container (max-width: 16.5rem) {
+		.diagram { --gap: 2.25rem; }
+		.record { padding-inline: .25rem; }
+	}
+</style>

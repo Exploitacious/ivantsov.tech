@@ -189,7 +189,6 @@ const ripples = [
 	<path fill="url(#cliff)" d="m957 778 58-75 51-30 29-45 72-17 59-29 86 1 72-12 90-9 126-33v271Z"/>
 	<path fill="var(--mid)" d="m997 721 75-60 23-33 72-17 59-29-41 34-70 20-25 45ZM1208 652l83-56 61-3-26 16-48 2ZM1341 713l46-74 78-32-60 47Z"/>
 	<path fill="var(--pine)" d="m1119 711 67-71 61-27-62 57-23 63ZM1318 730l29-53 32-32-25 69ZM1376 598l43-13 28 8-76 28Z"/>
-	<path fill="#ef9852" d="m1371 575 56 4-12 6-41 2 58-1 29 15-32 11-60 10-2 10 42 10-62-5-3-16 68-13 25-8-12-7-68-3 30-10Z" opacity=".75"/>
 	<g fill="var(--silhouette)">
 		<path d="M0 514 111 570 239 645 465 651 750 709 871 761 974 716 1107 682 1267 734 1451 653 1600 590V800H0Z"/>
 		{trees.map(([x,y,scale]) => <use href="#fir" transform={`translate(${x} ${y}) scale(${scale})`}/>)}
@@ -198,13 +197,6 @@ const ripples = [
 		<use href="#fir" transform="translate(1576 710) scale(2.68)"/>
 		<use href="#fir" transform="translate(28 695) scale(2.1)"/>
 	</g>
-	{[[1386,568],[1463,584],[1357,607]].map(([x,y]) => (
-		<g transform={`translate(${x} ${y})`}>
-			<path d="M0 0v16" stroke="#3b2630" stroke-width="3"/>
-			<circle r="18" fill="url(#lamp)"/>
-			<path fill="#ffeba3" d="M-2-4h4v7h-4Z"/>
-		</g>
-	))}
 </svg>
 
 <style>

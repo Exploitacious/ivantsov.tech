@@ -23,7 +23,9 @@ No remote font calls, canvas runtime or animation library are needed.
 
 Page files live under `src/pages/`. Edit the project index and homepage
 summaries together in `src/data/projects.ts`. A project with an `art` key
-also appears on the homepage. Keep its ID stable so shared links work.
+appears on the homepage and in the featured row. Other entries use a
+`glyph` in the collection grids. The collection counts include the
+featured entries. Keep each ID stable so shared links work.
 Leave client names, employer repositories and private endpoints out of
 public project descriptions.
 
@@ -52,10 +54,17 @@ When upgrading, confirm the command reports the number of files checked.
    actions and social icons remain legible and the cabin fits in frame.
 2. Switch to daylight, navigate to a project and return. The theme should
    persist. Dark is the default for a first visit.
-3. Pause and resume the landscape. With reduced motion enabled, verify that
-   the scene is still and the pause button is absent.
-4. Try the menu with a keyboard, including Escape. Follow Family and Get
+3. Pause the landscape, reload, then resume it. The pause choice should
+   persist and the control should report its pressed state.
+4. Scroll to the Northwind example on Home and About. Check that all eight
+   lines reach the compass. With reduced motion enabled, the completed
+   diagram should be visible, the landscape still and its control absent.
+5. Try the menu with a keyboard, including Escape. Follow Family and Get
    in touch, then check the project anchors and About skills disclosures.
+   The first skill category starts open. On phones, both the contents
+   links and the record table should scroll within the page.
+6. Test the Ugift copy button with clipboard access allowed and blocked.
+   If blocked, the code should be selected for manual copying.
 
 ## Deploy
 
@@ -91,10 +100,13 @@ What that means in practice:
   `src/assets/` because they are consumed as stable, unhashed URLs by avatars
   and link previews, not imported through the build pipeline. All five are
   byte-identical copies of the design system's `assets/`.
-- Theme and type tokens live in `src/styles/global.css`. The header and footer
-  keep a dark ground behind the brand in both themes.
+- Theme and type tokens live in `src/styles/global.css`. The shared brand
+  uses them on the transparent home header and frosted navigation and footer.
+  Logo geometry and the standalone assets stay the same.
 - `src/components/AlpineScene.astro` draws the two palettes of the same
   mountain scene. `Landscape.astro` handles the crop, pause control and
-  offscreen behavior. `ProjectArt.astro` draws the terminal, egg and servers.
-  SVG IDs must be unique across the whole document, including the two
-  copies of the IVA mark.
+  offscreen behavior. `Ridge.astro` draws the smaller landscape on Projects
+  and Home. `ProjectArt.astro` and `ProjectGlyph.astro` illustrate the index.
+  SVG IDs must be unique across the document, including the two IVA marks.
+- `src/components/Northwind.astro` and the About table share eight fictional
+  records from `src/data/northwind.ts`. Keep real client data out of both.

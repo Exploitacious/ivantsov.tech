@@ -4,7 +4,9 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Icon from "../components/Icon.astro";
 import ProjectArt from "../components/ProjectArt.astro";
-import { collections } from "../data/projects";
+import ProjectGlyph from "../components/ProjectGlyph.astro";
+import Ridge from "../components/Ridge.astro";
+import { collections, groups, isPrivate } from "../data/projects";
 ---
 
 <Layout
@@ -13,65 +15,65 @@ import { collections } from "../data/projects";
 >
 	<Nav currentPath="/projects" />
 
-	<main id="main" class="shell">
+	<main id="main">
 		<div class="intro">
-			<div>
+			<div class="vista"><Ridge /></div>
+			<div class="shell">
 				<h1 class="display">Projects<span class="text-accent">.</span></h1>
-				<p class="mt-5 text-lg md:text-xl text-muted max-w-[48ch]">
+				<p class="mt-5 text-lg md:text-xl text-muted max-w-[45ch]">
 					Most of these started with a job I didn't want to do twice.
 					A few grew into systems my team uses every day.
 				</p>
+				<nav aria-label="Project collections">
+					{collections.map(({ id, name, projects }) => (
+						<a href={`#${id}`}>{name} <span class="font-mono">{projects.length}</span></a>
+					))}
+					<a href="https://github.com/Exploitacious"><Icon name="github" size={18}/> My GitHub <Icon name="upRight" size={15} /></a>
+				</nav>
 			</div>
-			<a href="https://github.com/Exploitacious" class="btn btn-quiet">
-				<Icon name="github" /> My GitHub <Icon name="upRight" size={16} />
-			</a>
 		</div>
 
-		<div class="catalog">
-			<nav aria-label="Project collections">
-				{collections.map(({ id, name, projects }) => (
-					<a href={`#${id}`}>{name} <span>{projects.length}</span></a>
-				))}
-			</nav>
-			<div>
-				{collections.map(({ id, name, projects }) => (
-					<section id={id}>
-						<h2 class="display section-heading">{name}</h2>
+		<div class="shell catalog">
+			{groups.map(({ id, name, projects }) => (
+				<section id={id}>
+					<h2 class="display section-heading">{name}</h2>
+					<div class="cards">
 						{projects.map(project => (
-							<article id={project.id}>
-								<div>
-									<h3>
-										{project.url ? (
-											<a href={project.url}>
-												{project.name} <Icon name="upRight" />
-											</a>
-										) : project.name}
-									</h3>
+							<article class="project" id={project.id}>
+								{project.art && <ProjectArt art={project.art} />}
+								<div class="description">
+									<div class="heading">
+										{project.glyph && <ProjectGlyph glyph={project.glyph}/>}
+										<h3>{project.name}</h3>
+										{isPrivate(project) && <span class="badge">Private</span>}
+									</div>
 									<p class="summary">{project.summary}</p>
 									<p class="detail">{project.detail}</p>
-									<p class="stack">{project.stack.join("  /  ")}</p>
+									<ul class="stack font-mono" aria-label="Technology">
+										{project.stack.map(item => <li>{item}</li>)}
+									</ul>
 									{project.url && (
 										<a href={project.url} class="source" aria-label={project.id === "cipp" ? "Merged CIPP pull requests" : `View ${project.name} on GitHub`}>
 											<Icon name="github" size={18} />
 											{project.id === "cipp" ? "Merged pull requests" : "View on GitHub"}
+											<Icon name="upRight" size={15}/>
 										</a>
 									)}
 									{project.id === "entity-graph" && (
 										<a class="source" href="/about#one-record">See an example <Icon name="arrow" size={18} /></a>
 									)}
 								</div>
-								{project.art && <div class="illustration"><ProjectArt art={project.art} /></div>}
 							</article>
 						))}
-					</section>
-				))}
-			</div>
-		</div>
-		<div class="cta">
-			<h2 class="display section-heading">Want to talk shop?</h2>
-			<div class="flex flex-wrap gap-3">
-				<a href="mailto:alex@ivantsov.tech" class="btn btn-solid">Email me <Icon name="mail" size={18} /></a>
-				<a href="/about" class="btn btn-quiet">More about me</a>
+					</div>
+				</section>
+			))}
+			<div class="cta">
+				<h2 class="display section-heading">Want to talk shop?</h2>
+				<div class="flex flex-wrap gap-3">
+					<a href="mailto:alex@ivantsov.tech" class="btn btn-solid">Email me <Icon name="mail" size={18} /></a>
+					<a href="/about" class="btn btn-quiet">More about me</a>
+				</div>
 			</div>
 		</div>
 	</main>
@@ -79,75 +81,129 @@ import { collections } from "../data/projects";
 </Layout>
 
 <style>
-	.intro, .cta {
+	.intro {
+		position: relative;
+		isolation: isolate;
+		padding-block: clamp(2.5rem, 4.6vw, 4.5rem);
+		border-bottom: 1px solid var(--rule);
+		background: linear-gradient(115deg, var(--paper) 20%, var(--surface));
+	}
+	.vista { position: absolute; right: 0; bottom: 0; width: min(65%, 72rem); z-index: -1; }
+	h1 { font-size: clamp(3.6rem, 7vw, 6.6rem); }
+	.intro p { text-wrap: pretty; }
+	nav {
+		display: flex;
+		gap: .75rem;
+		flex-wrap: wrap;
+		margin-top: 1.5rem;
+	}
+	nav a {
+		display: inline-flex;
+		align-items: center;
+		gap: .65rem;
+		padding-inline: 1rem;
+		min-height: 2.75rem;
+		border: 1px solid var(--rule);
+		border-radius: 2rem;
+		background: var(--glass);
+		font-weight: 550;
+		font-size: .94rem;
+	}
+	nav span, nav a:hover, article:target h3, .source { color: var(--accent); }
+	nav span { font-size: .9rem; }
+	nav a:hover { border-color: currentColor; }
+	section {
+		--tint: var(--accent);
+		margin-top: clamp(3rem, 5vw, 5rem);
+	}
+	#production-builds { --tint: #a34c16; }
+	:global([data-theme="dark"]) #production-builds { --tint: #ffbb76; }
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+		margin-top: 1.75rem;
+	}
+	#featured .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	article {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--rule);
+		border-radius: 1.05rem;
+		background: color-mix(in srgb, var(--surface) 45%, var(--paper));
+	}
+	article:target { border-color: var(--accent); }
+	article :global(.art) {
+		width: calc(100% + 2px);
+		margin: -1px;
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+	.description { display: flex; flex-direction: column; flex: 1; padding: clamp(1.25rem, 2vw, 2rem); }
+	.heading { display: flex; align-items: center; gap: 1rem; }
+	.heading :global(svg) { flex-shrink: 0; }
+	h3 { font-size: clamp(1.45rem, 1.9vw, 1.8rem); letter-spacing: -.035em; font-weight: 610; line-height: 1.2; }
+	.badge, li {
+		font-size: .81rem;
+		color: var(--muted);
+		padding: .2rem .57rem;
+		border: 1px solid var(--rule);
+		border-radius: .5rem;
+	}
+	.badge { margin-left: auto; background: var(--surface); border-radius: 1rem; font-weight: 550; }
+	article p { text-wrap: pretty; }
+	.summary { margin-top: 1rem; font-size: 1.15rem; line-height: 1.45; }
+	.detail { margin-block: .8rem 1.5rem; color: var(--muted); line-height: 1.6; }
+	.stack { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; }
+	.source {
+		display: inline-flex;
+		align-self: start;
+		align-items: center;
+		min-height: 2.75rem;
+		gap: .6rem;
+		margin: .85rem 0 -.55rem;
+		font-weight: 550;
+	}
+	.source:hover { text-decoration: underline; text-underline-offset: .25em; }
+	.cta {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 1.5rem;
 		align-items: center;
 		justify-content: space-between;
-		padding-block: clamp(2.7rem, 6vw, 5.5rem);
+		padding-block: clamp(3rem, 6vw, 5.5rem);
 	}
-	.intro { border-bottom: 1px solid var(--rule); }
-	h1 { font-size: clamp(3.6rem, 7vw, 6.6rem); }
-	.catalog {
-		display: grid;
-		grid-template-columns: 1fr 3.5fr;
-		gap: 6%;
-		align-items: start;
-		padding-top: 3.5rem;
+	@media (min-width: 48rem) {
+		section:not(#featured) article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+		section:not(#featured) article:last-child:nth-child(odd) .description {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 2.5rem;
+			align-items: start;
+		}
+		section:not(#featured) article:last-child:nth-child(odd) .detail { grid-area: 1 / 2 / 4; margin-top: 0; }
+		section:not(#featured) article:last-child:nth-child(odd) .stack { margin-top: 1rem; }
+		section:not(#featured) article:last-child:nth-child(odd) .source { grid-column: 2; justify-self: start; }
 	}
-	nav {
-		position: sticky;
-		top: calc(var(--header-height) + 1rem);
-		display: flex;
-		flex-direction: column;
-		align-items: start;
-		gap: .4rem;
-	}
-	nav a {
-		display: flex;
-		align-items: center;
-		gap: .75rem;
-		padding-block: .65rem;
-		font-weight: 550;
-	}
-	nav span {
-		display: grid;
-		place-items: center;
-		border-radius: .4rem;
-		width: 1.6rem;
-		height: 1.6rem;
-		background: var(--surface);
-		color: var(--muted);
-		font-size: .85rem;
-	}
-	nav a:hover, h3 a:hover, article:target h3, .source { color: var(--accent); }
-	section + section { margin-top: 4rem; }
-	article {
-		display: flex;
-		align-items: start;
-		gap: 2rem;
-		padding-block: 2.6rem;
-		border-bottom: 1px solid var(--rule);
-		scroll-margin-top: -1.25rem;
-	}
-	h3 { font-size: clamp(1.5rem, 2.1vw, 2rem); letter-spacing: -.035em; font-weight: 610; line-height: 1.2; }
-	h3 :global(svg) { display: inline; vertical-align: baseline; color: var(--accent); }
-	article p { text-wrap: pretty; }
-	.summary { max-width: 58ch; margin-top: .7rem; font-size: 1.15rem; line-height: 1.45; }
-	.detail { margin-top: .8rem; max-width: 68ch; color: var(--muted); line-height: 1.65; }
-	.stack { font-size: .82rem; color: var(--muted); margin-top: 1.1rem; white-space: pre-wrap; }
-	.source { display: inline-flex; align-items: center; gap: .65rem; margin-top: 1.1rem; font-weight: 550; }
-	.source:hover { text-decoration: underline; text-underline-offset: .25em; }
-	.illustration { flex: 0 0 36%; }
 	@media (max-width: 63.99rem) {
-		.catalog { grid-template-columns: 1fr; gap: 1.8rem; padding-top: .9rem; }
-		nav { position: static; flex-direction: row; gap: 1.5rem; flex-wrap: wrap; }
+		#featured .cards { grid-template-columns: 1fr; }
+		.intro { padding-bottom: 24vw; }
+		.vista { width: 85%; }
 	}
-	@media (max-width: 42rem) {
-		nav { column-gap: 1rem; }
-		nav a { gap: .45rem; font-size: .95rem; }
-		article { flex-direction: column-reverse; gap: 1.5rem; padding-block: 2rem; }
-		.illustration { width: 100%; }
+	@media (min-width: 48rem) and (max-width: 63.99rem) {
+		#featured article { flex-direction: row; align-items: center; padding-left: 1.25rem; }
+		#featured article :global(.art) { width: 34%; border-radius: .8rem; }
+	}
+	@media (max-width: 47.99rem) {
+		.cards { grid-template-columns: 1fr; }
+		nav { gap: .55rem; }
+		nav a { gap: .5rem; font-size: .88rem; padding-inline: .8rem; }
+		.vista { width: 100%; }
+		.intro { padding-bottom: 30vw; }
+	}
+	@media (max-width: 27rem), (min-width: 48rem) and (max-width: 59rem) {
+		.heading { gap: .65rem; flex-wrap: wrap; }
+		.heading :global(svg) { width: 2.4rem; height: 2.4rem; }
+		.heading:has(svg) h3 { width: 100%; order: 1; }
 	}
 </style>

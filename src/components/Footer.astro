@@ -12,23 +12,50 @@ const links = [
 ];
 ---
 
-<footer class="bg-band text-band-ink border-t border-band-rule">
-	<div class="shell flex flex-col md:flex-row md:items-center justify-between gap-6 py-10">
+<footer>
+	<div class="shell">
 		<div>
 			<a href="/" aria-label="ivantsov.tech home"><Brand markId="footer" /></a>
-			<p class="mt-2 text-sm text-band-muted">&copy; {new Date().getFullYear()} Alex Ivantsov</p>
+			<p>&copy; {new Date().getFullYear()} Alex Ivantsov</p>
 		</div>
-		<nav aria-label="Footer" class="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-band-muted">
-			{links.map(({ label, href }) => (
-				<a href={href} class="hover:text-brand-cyan transition-colors py-2">{label}</a>
-			))}
-			<a href="#top" class="flex items-center justify-center size-10 border border-band-rule rounded-full hover:text-brand-cyan" aria-label="Back to top">
-				<Icon name="up" size={16} />
-			</a>
+		<nav aria-label="Footer">
+			{links.map(({ label, href }) => <a href={href}>{label}</a>)}
 		</nav>
+		<a href="#top" class="top" aria-label="Back to top"><Icon name="up" size={18} /></a>
 	</div>
 </footer>
 
 <style>
-	footer { --accent: var(--brand-cyan); }
+	footer {
+		border-top: 1px solid var(--rule);
+		background: var(--glass);
+		backdrop-filter: blur(12px);
+		font-size: .9rem;
+		color: var(--muted);
+	}
+	.shell {
+		display: grid;
+		grid-template-columns: 1fr auto auto;
+		gap: 1.5rem;
+		align-items: center;
+		padding-block: 2.25rem;
+	}
+	nav { display: flex; gap: clamp(.8rem, 1.5vw, 1.5rem); }
+	a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		min-width: 2.75rem;
+		transition: color .2s, border-color .2s;
+	}
+	a:hover { color: var(--accent); }
+	.top { border-radius: 50%; justify-content: center; border: 1px solid var(--rule); }
+	.top:hover { border-color: currentColor; }
+	@media (max-width: 50rem) {
+		.shell { grid-template-columns: 1fr auto; gap: 1.25rem; padding-block: 1.5rem; }
+		nav { grid-area: 2 / 1 / 3 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+		nav a { justify-content: center; }
+		nav a:nth-child(3n + 1) { justify-content: start; }
+		nav a:nth-child(3n) { justify-content: end; }
+	}
 </style>

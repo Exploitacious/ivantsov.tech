@@ -1,0 +1,112 @@
+---
+import AlpineScene from "./AlpineScene.astro";
+import Icon from "./Icon.astro";
+---
+
+<div class="landscape" aria-hidden="true">
+	<div class="panorama"><AlpineScene /></div>
+</div>
+<button class="motion" type="button" aria-label="Pause landscape animation" title="Pause landscape animation">
+	<Icon name="pause" size={17} />
+	<Icon name="play" size={16} />
+</button>
+
+<script>
+	document.addEventListener("astro:page-load", () => {
+		const landscape = document.querySelector(".landscape");
+		const motion = document.querySelector<HTMLButtonElement>(".motion");
+		if (!landscape || !motion) return;
+
+		motion.addEventListener("click", () => {
+			const paused = landscape.classList.toggle("paused");
+			motion.title = paused ? "Play landscape animation" : "Pause landscape animation";
+			motion.setAttribute("aria-label", motion.title);
+		});
+
+		// Stop animating when the visitor moves on to the projects.
+		const observer = new IntersectionObserver(([entry]) => {
+			landscape.classList.toggle("out-of-view", !entry.isIntersecting);
+		});
+		observer.observe(landscape);
+		document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
+	});
+</script>
+
+<style>
+	.landscape {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		overflow: hidden;
+		background: #d6ebff;
+		container-type: size;
+	}
+	:global([data-theme="dark"]) .landscape { background: #020f26; }
+	.panorama {
+		position: absolute;
+		width: max(100cqw, 200cqh);
+		aspect-ratio: 2;
+		left: 73%;
+		top: 42%;
+		transform: translate(-73%, -42%);
+	}
+	.landscape::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(to top, var(--paper), transparent 20%),
+			linear-gradient(90deg, #e3f3ff 0%, #e3f3ffeb 23%, #e3f3ffdc 42%, transparent 66%);
+	}
+	:global([data-theme="dark"]) .landscape::after {
+		background:
+			linear-gradient(to top, var(--paper) 0%, transparent 23%),
+			linear-gradient(to bottom, #020c1dd9, transparent 22%),
+			linear-gradient(90deg, #030d1b97 0%, #030d1b99 37%, #030d1b73 47%, transparent 64%);
+	}
+	.motion {
+		position: absolute;
+		bottom: 2.75rem;
+		right: max(var(--gutter), (100% - 76rem) / 2);
+		color: var(--band-ink);
+		width: 2.5rem;
+		height: 2.5rem;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		border: 1px solid rgb(255 255 255 / 32%);
+		background: rgb(7 14 25 / 50%);
+		transition: border-color .25s, background .25s;
+	}
+	.motion:hover { border-color: var(--brand-cyan); background: var(--band); }
+	.motion :global(svg:last-child), .paused + .motion :global(svg:first-child) { display: none; }
+	.paused + .motion :global(svg:last-child) { display: block; }
+	@media (min-width: 48rem) and (max-width: 68rem) {
+		.panorama { left: 81%; transform: translate(-81%, -42%); }
+		:global([data-theme="dark"]) .landscape::after {
+			background: linear-gradient(to top, var(--paper), transparent 22%), linear-gradient(to bottom, #020c1dd9, transparent 24%), linear-gradient(90deg, #030d1bb5 35%, #030d1b80 50%, transparent 68%);
+		}
+	}
+	@media (min-width: 140rem) {
+		/* Keep both the moon and the cabin in view on ultrawide screens. */
+		.panorama { width: 140rem; left: 50%; transform: translate(-50%, -42%); mask-image: linear-gradient(90deg,transparent,black 12%,black 92%,transparent); }
+	}
+	@media (max-width: 47.99rem) {
+		.panorama {
+			top: auto;
+			bottom: 0;
+			width: max(142%, 47rem);
+			left: 82%;
+			transform: translateX(-82%);
+			mask-image: linear-gradient(transparent, black 30%);
+		}
+		.landscape::after, :global([data-theme="dark"]) .landscape::after {
+			background: linear-gradient(to top, var(--paper), transparent 21%);
+		}
+		.motion { bottom: 1.75rem; }
+	}
+	@media (prefers-reduced-motion: reduce), (scripting: none) {
+		.motion { display: none; }
+	}
+</style>

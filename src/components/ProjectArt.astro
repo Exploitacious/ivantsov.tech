@@ -1,0 +1,204 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props { art: NonNullable<Project["art"]> }
+const { art } = Astro.props;
+---
+
+{/* All three illustrations share one document. Scope paint servers and
+    reusable shapes by project so a gradient never resolves across tiles. */}
+<div class="art" aria-hidden="true">
+	{art === "terminal" && (
+		<svg viewBox="0 0 640 320" fill="none">
+			<defs>
+				<radialGradient id="m365-sky">
+					<stop stop-color="#044596" />
+					<stop offset="1" stop-color="#04132c" />
+				</radialGradient>
+				<radialGradient id="m365-pool">
+					<stop stop-color="#36e1ff" />
+					<stop offset="1" stop-color="#067eff" stop-opacity="0" />
+				</radialGradient>
+				<linearGradient id="m365-face" x2=".8" y2="1">
+					<stop stop-color="#1675e6" />
+					<stop offset=".5" stop-color="#073898" />
+					<stop offset="1" stop-color="#00c8ff" />
+				</linearGradient>
+				<linearGradient id="m365-wall">
+					<stop stop-color="#3afaff" />
+					<stop offset=".07" stop-color="#004cb4" />
+					<stop offset=".42" stop-color="#039dff" />
+					<stop offset=".5" stop-color="#c6ffff" />
+					<stop offset=".57" stop-color="#058dfd" />
+					<stop offset=".94" stop-color="#023487" />
+					<stop offset="1" stop-color="#31deff" />
+				</linearGradient>
+				<pattern id="m365-grid" width="88" height="44" patternUnits="userSpaceOnUse">
+					<path d="M0 22 44 0 88 22 44 44Z" stroke="#4a9fff" stroke-opacity=".18" />
+				</pattern>
+				<g id="m365-board">
+					<path d="M174 188 96 149H33L0 132M200 211H91L0 165M226 228H158L57 279H0M267 233 92 321M283 254 191 300V320M122 183H88L0 139M154 254 21 320" stroke="#1678da" stroke-width="2" />
+					<path d="M227 199H122L80 178H16M236 238H172L95 276M184 295 257 259" stroke="#59d8ff" stroke-width="2" />
+					<g fill="#5ddfff">
+						<circle cx="16" cy="178" r="4" /><circle cx="95" cy="276" r="4" /><circle cx="184" cy="295" r="4" />
+					</g>
+					<g fill="#158bff">
+						<circle cx="96" cy="149" r="4" /><circle cx="122" cy="183" r="4" /><circle cx="154" cy="254" r="4" />
+					</g>
+				</g>
+				<g id="m365-plate" stroke-linejoin="round">
+					<path d="M174 105v19q0 6 12 12l117 57q17 8 34 0l117-57q12-6 12-12v-19" fill="url(#m365-wall)" stroke="#35d6ff" stroke-width="2" />
+					<path d="M186 94 303 37q17-8 34 0l117 57q24 12 0 24l-117 57q-17 8-34 0l-117-57q-24-12 0-24Z" fill="url(#m365-face)" stroke="#6beaff" stroke-width="2.5" />
+					<path d="M214 132 303 175q17 8 34 0l89-43" stroke="#d9ffff" stroke-width="3.5" />
+					<path d="m197 106 123-60 123 60-123 60Z" stroke="#88eaff" stroke-opacity=".5" stroke-width="1.5" />
+				</g>
+			</defs>
+			<path fill="url(#m365-sky)" d="M0 0h640v320H0z" />
+			<path fill="url(#m365-grid)" d="M0 0h640v320H0z" />
+			<ellipse cx="320" cy="244" rx="220" ry="87" fill="url(#m365-pool)" />
+			<use href="#m365-board" />
+			<use href="#m365-board" transform="translate(640 0) scale(-1 1)" />
+			<use href="#m365-plate" y="84" />
+			<use href="#m365-plate" y="42" class="lift" />
+			<g class="rise">
+				<use href="#m365-plate" />
+				<path d="m279 83 36 23-36 23m51 0h40" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" />
+			</g>
+		</svg>
+	)}
+
+	{art === "egg" && (
+		<svg viewBox="0 0 640 320" fill="none">
+			<defs>
+				<radialGradient id="hatch-sky">
+					<stop stop-color="#cd61ff" />
+					<stop offset=".47" stop-color="#561798" />
+					<stop offset="1" stop-color="#160c37" />
+				</radialGradient>
+				<radialGradient id="hatch-light">
+					<stop stop-color="#fff" />
+					<stop offset=".22" stop-color="#ffebff" />
+					<stop offset=".45" stop-color="#ef82ff" stop-opacity=".86" />
+					<stop offset="1" stop-color="#de33ff" stop-opacity="0" />
+				</radialGradient>
+				<linearGradient id="hatch-lid" x2="0" y2="1">
+					<stop stop-color="#ebcfff" />
+					<stop offset="1" stop-color="#7636ed" />
+				</linearGradient>
+				<linearGradient id="hatch-shell" x2="0" y2="1">
+					<stop stop-color="#e782ff" />
+					<stop offset="1" stop-color="#4114a0" />
+				</linearGradient>
+				<path id="hatch-star" d="M0-10 2-2 9 0 2 2 0 10-2 2-9 0-2-2Z" fill="#f8d7ff" />
+				<g id="hatch-shard">
+					<path d="M0 0 21 10 6 36Z" fill="#df9cff" />
+					<path d="M0 0 21 10 7 12Z" fill="#fbf1ff" />
+					<path d="M6 36 7 12 21 10Z" fill="#923cff" />
+				</g>
+			</defs>
+			<path fill="url(#hatch-sky)" d="M0 0h640v320H0z" />
+			<g fill="#e8b6ff">
+				<use href="#hatch-star" x="116" y="135" /><use href="#hatch-star" x="477" y="70" />
+				<use href="#hatch-star" x="387" y="32" /><use href="#hatch-star" x="212" y="176" />
+				<circle cx="88" cy="73" r="2" /><circle cx="248" cy="87" r="2" /><circle cx="143" cy="174" r="2" />
+				<circle cx="443" cy="144" r="3" /><circle cx="515" cy="163" r="2" /><circle cx="553" cy="100" r="2" />
+				<circle cx="291" cy="28" r="2" /><circle cx="156" cy="41" r="2" /><circle cx="422" cy="69" r="2" />
+			</g>
+			<path d="m0 169 67 41 43-11 76 36 95-31 111 26 83-26 38 10 77-45 50 18v133H0Z" fill="#492183" />
+			<path d="m0 184 64 30 14-6 69 33 122-20 89 40 82-34 68 4 98-45 34 12v122H0Z" fill="#2b105d" />
+			<path d="M0 206 104 246 158 262 271 253 368 253 452 262 554 229 640 208V320H0Z" fill="#100c2d" />
+			<ellipse cx="320" cy="276" rx="190" ry="37" fill="url(#hatch-light)" opacity=".72" />
+			<g class="rise">
+				<use href="#hatch-shard" transform="translate(202 87) rotate(-32)" />
+				<use href="#hatch-shard" transform="translate(251 32) rotate(18) scale(.7)" />
+				<use href="#hatch-shard" transform="translate(437 111) rotate(-141) scale(.83)" />
+				<use href="#hatch-shard" transform="translate(471 185) rotate(80) scale(.59)" />
+				<path d="M229 135 244 97 270 61 298 40 320 35 342 40 370 61 396 97 411 135 378 115 353 147 315 113 276 141 252 115Z" fill="url(#hatch-lid)" stroke="#ffdfff" stroke-width="3" stroke-linejoin="round" />
+				<path d="M229 135 270 61 252 115ZM276 141 281 85 315 113ZM342 40 370 61 359 84Z" fill="#8345ed" />
+				<path d="M244 97 270 61 298 40 281 85ZM281 85 320 35 315 113Z" fill="#eacaff" />
+				<path d="M252 115 281 85 276 141ZM315 113 359 84 353 147ZM359 84 396 97 411 135 378 115Z" fill="#5523bb" />
+				<path d="M320 35 342 40 359 84 315 113Z" fill="#a978fc" />
+				<path d="M229 135 252 115 276 141 315 113 353 147 378 115 411 135" stroke="#fff2ff" stroke-width="4" />
+			</g>
+			<path d="M224 169 249 145 274 172 313 145 354 178 382 147 416 169 414 206 397 242 365 269 320 281 275 269 243 242 226 206Z" fill="url(#hatch-shell)" stroke="#cc87ff" stroke-width="3" />
+			<path d="M224 169 274 172 249 211ZM243 242 249 211 275 269ZM354 178 382 147 398 203Z" fill="#ae54ff" />
+			<path d="M224 169 249 145 274 172ZM249 211 274 172 286 217ZM313 145 354 178 315 201Z" fill="#ffd6ff" />
+			<path d="M226 206 224 169 249 211 243 242ZM286 217 315 201 313 145 274 172ZM398 203 416 169 414 206 397 242 365 269Z" fill="#6823d0" />
+			<path d="M249 211 286 217 320 281 275 269ZM315 201 354 178 342 227 320 281ZM398 203 365 269 342 227Z" fill="#411296" />
+			<path d="M342 227 365 269 320 281ZM354 178 398 203 342 227Z" fill="#241074" />
+			<path d="M224 169 249 145 274 172 313 145 354 178 382 147 416 169" stroke="#ffecff" stroke-width="5" />
+			<ellipse cx="320" cy="144" rx="120" ry="40" fill="url(#hatch-light)" opacity=".75" />
+			<circle cx="320" cy="143" r="48" fill="url(#hatch-light)" />
+			<use href="#hatch-star" x="320" y="143" />
+		</svg>
+	)}
+
+	{art === "servers" && (
+		<svg viewBox="0 0 640 320" fill="none">
+			<defs>
+				<radialGradient id="lab-sky" cx=".51" cy=".44" r=".63">
+					<stop stop-color="#c4541e" />
+					<stop offset=".5" stop-color="#582519" />
+					<stop offset="1" stop-color="#1a1119" />
+				</radialGradient>
+				<linearGradient id="lab-lid" x2=".85" y2=".9">
+					<stop stop-color="#964126" />
+					<stop offset=".6" stop-color="#4d2a29" />
+					<stop offset="1" stop-color="#251f2a" />
+				</linearGradient>
+				<linearGradient id="lab-front" x2="0" y2="1">
+					<stop stop-color="#402827" />
+					<stop offset="1" stop-color="#170f1b" />
+				</linearGradient>
+				<linearGradient id="lab-led" x2="0" y2="1">
+					<stop stop-color="#ed6320" />
+					<stop offset=".7" stop-color="#ffd988" />
+					<stop offset="1" stop-color="#ff8d2e" />
+				</linearGradient>
+				<g id="lab-unit" stroke-linejoin="round">
+					<path d="M178 78 297 29 462 78 343 127Z" stroke="#ffa654" stroke-width="2.2" fill="url(#lab-lid)" />
+					<path d="M343 127 462 78V122L343 171Z" fill="#170f1a" stroke="#ba5428" stroke-width="2" />
+					<path d="M178 78 343 127V171L178 122Z" fill="url(#lab-front)" stroke="#f98637" stroke-width="2" />
+					<g transform="matrix(1 .297 0 1 178 78)">
+						<rect x="11" y="8" width="93" height="28" rx="3" fill="#0a0a16" stroke="#8a4330" stroke-width="1.5" />
+						<path d="M18 12v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20m8-20v20" stroke="url(#lab-led)" stroke-width="4" />
+						<path d="M117 16h5m8 0h5m8 0h5" stroke="#ffdd8e" stroke-width="5" stroke-linecap="round" />
+						<path d="M116 29h33" stroke="#0c0a13" stroke-width="7" />
+					</g>
+					<path transform="matrix(1 -.412 0 1 343 127)" d="M15 14h89M15 22h89M15 30h89" stroke="#693124" stroke-width="2" />
+				</g>
+			</defs>
+			<path fill="url(#lab-sky)" d="M0 0h640v320H0z" />
+			<g stroke="#9a4a33" stroke-width="1.5" opacity=".54">
+				<path d="M0 134 523 320M0 180 391 320M0 226 269 320M0 272 145 320M105 124 640 315M230 121 640 267M640 133 117 320M640 179 249 320M640 225 370 320M640 271 496 320M533 124 0 315M408 121 0 267" />
+			</g>
+			<path d="M-10 157C90 157 98 210 245 172M-10 179C90 179 98 232 245 194M421 107C576 107 492 185 655 185M421 134C560 134 486 205 655 205M421 161C544 161 480 225 655 225" stroke="#140f1b" stroke-width="13" />
+			<path d="M-10 153C90 153 98 206 245 168M-10 175C90 175 98 228 245 190M421 103C576 103 492 181 655 181M421 130C560 130 486 201 655 201M421 157C544 157 480 221 655 221" stroke="#ff9238" stroke-width="4" />
+			<path d="M157 231 295 173 481 231 343 296Z" fill="#100e18" opacity=".7" />
+			<use href="#lab-unit" y="106" />
+			<use href="#lab-unit" y="53" class="lift" />
+			<g class="rise">
+				<use href="#lab-unit" />
+				<path d="m248 77 72-30 69 21-72 29Z" fill="#1c1823" />
+				<path d="m261 77 59-24m-47 28 59-24m-47 28 59-24m-47 27 59-24m-47 28 59-24" stroke="#714237" stroke-width="3" />
+			</g>
+		</svg>
+	)}
+</div>
+
+<style>
+	.art {
+		aspect-ratio: 2;
+		overflow: hidden;
+		border-radius: 1rem;
+		background: var(--surface);
+		outline: 1px solid rgb(255 255 255 / 10%);
+		outline-offset: -1px;
+	}
+	svg { display: block; width: 100%; }
+	@media (prefers-reduced-motion: no-preference) {
+		.lift, .rise { transition: transform .45s cubic-bezier(.2,.7,.25,1); }
+		:global(a:is(:hover, :focus-visible)) .lift { transform: translateY(-7px); }
+		:global(a:is(:hover, :focus-visible)) .rise { transform: translateY(-14px); }
+	}
+</style>

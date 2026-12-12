@@ -1,58 +1,41 @@
 @import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource/jetbrains-mono/latin-500.css";
 
-/* ── Theme tokens ──
-   2026-11-21 redesign. The old look (blue-black ground, cyan shimmer on a
-   serif italic surname, floating orbs, glow rings, tilt cards) read as
-   generated, so the site moved to a light paper ground with ink type and one
-   deep-teal accent. The cyan brand mark keeps its own colors by living on the
-   dark nav and footer bands, where #22d3ee and #dfeaf2 were designed to sit.
-   A dark theme ships beside it on the same tokens and is the default
-   (Alex, 2026-11-21): Layout.astro sets data-theme="dark" before first
-   paint unless the nav toggle saved "light".
-
-   Contrast, measured against --paper / dark --paper:
-     --ink    ~15:1   body and headings
-     --muted  ~6.3:1  secondary prose, the "Advanced" skill tier
-     --accent ~4.8:1  links (light), cyan in dark
-     --faint  ~3.6:1  only large text or non-essential labels, never body */
 :root {
-  --paper: #f4f3ef;
-  --surface: #eae8e2;
-  --ink: #16181b;
-  --muted: #565a60;
-  --faint: #7b7f85;
-  --rule: #d5d2ca;
-  --accent: #0e7490;
-  /* Neutral, not blue-black: sampled from the studio portrait's backdrop
-     (#131313 to #1f1f1e) so the masked photo melts into the hero band. */
-  --band: #151515;
-  --band-ink: #e9e8e3;
-  --band-muted: #9a9e9c;
-  --band-rule: #2a2a2a;
-  --brand-cyan: #22d3ee;
+  --paper: #f6f9fc;
+  --surface: #eaf1f7;
+  --ink: #0d2033;
+  --muted: #41576b;
+  --rule: #cedbe5;
+  --accent: #006680;
+  --band: #070e19;
+  --band-ink: #f6faff;
+  --band-muted: #b7c6d6;
+  --band-rule: #243040;
+  --brand-cyan: #42def4;
+  --header-height: 5.25rem;
+  --gutter: clamp(1.25rem, 7.5vw, 8rem);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --paper: #0f1112;
-  --surface: #171a1c;
-  --ink: #ecebe6;
-  --muted: #a3a6a3;
-  --faint: #7d817f;
-  --rule: #2a2e31;
-  --accent: #22d3ee;
+  --paper: var(--band);
+  --surface: #0e1928;
+  --ink: var(--band-ink);
+  --muted: var(--band-muted);
+  --rule: var(--band-rule);
+  --accent: var(--brand-cyan);
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
-
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-faint: var(--faint);
   --color-rule: var(--rule);
   --color-accent: var(--accent);
   --color-band: var(--band);
@@ -62,213 +45,117 @@
   --color-brand-cyan: var(--brand-cyan);
 }
 
-/* ── Categorical accent palette (Exploitacious/design-system tokens/accents.css) ──
-   Declared in :root rather than @theme on purpose: these are reference tokens,
-   not utilities. Use one categorical hue per view, never a rainbow, for tags,
-   chart series and one-off highlights. */
-:root {
-  --amber: #f59e0b;
-  --amber-light: #fbbf24;
-  --amber-soft: rgba(245, 158, 11, 0.12);
-  --amber-edge: rgba(245, 158, 11, 0.28);
-  --orange: #f97316;
-  --orange-light: #fb923c;
-  --orange-soft: rgba(249, 115, 22, 0.12);
-  --orange-edge: rgba(249, 115, 22, 0.28);
-  --coral: #fb7185;
-  --coral-light: #fda4af;
-  --coral-soft: rgba(251, 113, 133, 0.12);
-  --coral-edge: rgba(251, 113, 133, 0.28);
-  --magenta: #e879f9;
-  --magenta-light: #f0abfc;
-  --magenta-soft: rgba(232, 121, 249, 0.12);
-  --magenta-edge: rgba(232, 121, 249, 0.28);
-  --violet: #a78bfa;
-  --violet-light: #c4b5fd;
-  --violet-soft: rgba(167, 139, 250, 0.12);
-  --violet-edge: rgba(167, 139, 250, 0.28);
-  --indigo: #818cf8;
-  --indigo-light: #a5b4fc;
-  --indigo-soft: rgba(129, 140, 248, 0.12);
-  --indigo-edge: rgba(129, 140, 248, 0.28);
-  --lime: #a3e635;
-  --lime-light: #bef264;
-  --lime-soft: rgba(163, 230, 53, 0.12);
-  --lime-edge: rgba(163, 230, 53, 0.28);
-  --sand: #e2c795;
-  --sand-light: #efdcb8;
-  --sand-soft: rgba(226, 199, 149, 0.12);
-  --sand-edge: rgba(226, 199, 149, 0.28);
-}
-
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
   background: var(--paper);
 }
 
-/* ── Horizontal overflow guard ──
-   `clip` rather than `hidden` on purpose: `hidden` still creates a scroll
-   container, `clip` has no scrollport. Set on `html` because only the root's
-   value clamps documentElement.scrollWidth; repeated on `body` so body's
-   overflow-y stays `visible` and body never becomes a second scroll
-   container. Kept from the previous design: wide tables and long repo paths
-   must not let the page drag sideways on a 390px phone. */
-html,
-body {
-  overflow-x: clip;
+@media (max-width: 55rem) {
+  :root {
+    --header-height: 4.25rem;
+    --gutter: clamp(1.25rem, 5.6vw, 3rem);
+  }
 }
 
 body {
-  font-feature-settings: "ss01", "cv11";
   text-rendering: optimizeLegibility;
 }
 
-/* Headings run slightly condensed. Instrument Sans has a width axis
-   (75 to 100); 90 tightens long headings without the poster look of a
-   giant expanded wordmark. */
+.shell {
+  width: min(76rem, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
 .display {
-  font-variation-settings: "wdth" 90;
-  letter-spacing: -0.025em;
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
+.section-heading {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+}
+
 .prose-measure {
-  max-width: 68ch;
+  max-width: 65ch;
   text-wrap: pretty;
 }
 
-/* Links in running text: accent color, underline that thickens on hover. */
+::selection {
+  background: #9af1ff;
+  color: var(--band);
+}
+
 .link {
   color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  transition: text-decoration-thickness 0.15s ease;
 }
 
 .link:hover {
   text-decoration-thickness: 2px;
 }
 
-/* Visible keyboard focus everywhere, in the accent color. */
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
-/* Buttons: one solid, one quiet. Square-ish corners on purpose, the old
-   site's full pills were part of the generated look. */
+button, summary {
+  cursor: pointer;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1.15rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
+  justify-content: center;
+  gap: .75rem;
+  padding: .85rem 1.35rem;
+  min-height: 3.15rem;
+  border-radius: .65rem;
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    border-color 0.15s ease;
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
 }
 
 .btn-solid {
-  background: var(--ink);
+  background: var(--accent);
   color: var(--paper);
 }
 
 .btn-solid:hover {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-[data-theme="dark"] .btn-solid:hover {
-  color: #08090a;
+  background: color-mix(in srgb, var(--accent), var(--ink) 23%);
+  transform: translateY(-2px);
 }
 
 .btn-quiet {
-  border: 1px solid var(--rule);
   color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
 }
 
 .btn-quiet:hover {
   border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
-/* Buttons on the dark hero band. Cyan with near-black text measures about
-   11:1; the quiet one is an outline in the band's own rule color. */
-.btn-cyan {
-  background: var(--brand-cyan);
-  color: #08090a;
-}
+.btn:active { transform: translateY(1px); }
 
-.btn-cyan:hover {
-  background: #67e8f9;
-}
-
-.btn-band {
-  border: 1px solid #3a3f43;
-  color: var(--band-ink);
-}
-
-.btn-band:hover {
-  border-color: var(--band-ink);
-}
-
-/* The studio portrait was shot on a dark backdrop close to --band, so its
-   edges are masked out and the photo reads as part of the band instead of
-   a framed picture. Desktop fades the left, right, and top edges and leaves the
-   bottom flush on the paper line; mobile stacks the photo above the name
-   and fades its bottom edge under the text. */
-.hero-portrait {
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
-}
-
-@media (min-width: 768px) {
-  .hero-portrait {
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, #000 28%, #000 80%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 18%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to right, transparent 0%, #000 28%, #000 80%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 18%);
-    mask-composite: intersect;
-  }
-}
-
-/* Rows in the project index and connect list: the whole row answers the
-   pointer with a surface tint, no lift or glow. */
-.row-hover {
-  transition: background-color 0.15s ease;
-}
-
-.row-hover:hover {
-  background: var(--surface);
-}
-
-/* ── View Transitions ── */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.2s;
+  animation-duration: .23s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
-
-  .link,
-  .btn,
-  .row-hover {
-    transition: none;
+  *, *::before, *::after,
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -5,25 +5,6 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import profileImage from "../assets/images/Alex.jpg";
 
-// Copy pass 2026-11-21: prose rewritten shorter (first draft by Gemini 4
-// Neon, edited for accuracy, then fact-checked against the previous copy).
-// Every number, metric, role, principle, and highlight is still here and the
-// skill lists are byte-identical; some phrasing and minor asides were cut.
-
-const copy = {
-	headline: "I run operations at a growing MSP, and I build the systems it runs on.",
-	sub: "Automation, cloud infrastructure, data pipelines, and governed AI tooling, from strategy and schema design down to the container and the alert rule.",
-	aboutMe: [
-		"I started as an MSP engineer fixing technical problems and grew into leading operations for a growing MSP. My week crosses engineering, sales, compliance, and client strategy. Because MSPs sit at the workflow layer across finance, operations, compliance, and IT, I can draw a direct line from technology choices to business outcomes.",
-		"I work as a generalist who goes deep on whichever constraint is holding an operation back, and I fix that bottleneck first. Day to day I wire our tools together with automation, run client relationships, build compliance programs, train engineers, and ship governed AI agents that work directly on live operational tools.",
-		"Over the past few years that work expanded into full-stack engineering and AI infrastructure. In a given week I ship Python FastMCP servers, extend a cross-vendor PostgreSQL entity graph, maintain an open-source MCP gateway, provision Terraform infrastructure, or deploy TypeScript edge services with OAuth 2.1 and Durable Objects. I like owning the whole line, schema through alert rule.",
-		"Outside work I build financial signals intelligence software, run a multi-agent Proxmox homelab, publish open-source tooling for other operators, and volunteer hands-on AI adoption and custom connector engineering for a local nonprofit.",
-	],
-	skillsIntro: "I operate across a wide technical surface. Here is where I go deepest.",
-	beyond: "Father first, engineer second. Outside family time I run a Proxmox homelab with 18+ services and a fleet of containerized AI agents, alongside a 2,500+ commit financial signals and options-analytics platform, a personal design system, cross-platform dotfiles, and pro-bono AI work for a local nonprofit. I learn best by running real systems in production and living with the consequences.",
-	cta: "Want to talk shop or work together? Send me a note.",
-};
-
 // ── Proof / Scale Metrics ──
 // Every number here is checked against a source before it ships:
 //  - MCP servers: server directories in the MCP monorepo (35 on 2026-11-21).
@@ -33,57 +14,39 @@ const copy = {
 // Star counts are left out on purpose: the most-starred public fork lives
 // under the employer's GitHub org, and counting it would name the employer.
 const scaleMetrics = [
-	{
-		value: "30+",
-		label: "Custom MCP servers",
-		detail: "Python FastMCP and edge Workers",
-	},
-	{
-		value: "8+",
-		label: "Vendor platforms unified",
-		detail: "Merged in one PostgreSQL entity graph",
-	},
-	{
-		value: "260+",
-		label: "Production PowerShell scripts",
-		detail: "Endpoint automation library",
-	},
-	{
-		value: "19",
-		label: "Merged upstream CIPP PRs",
-		detail: "Open-source M365 management",
-	},
+	{ value: "30+", label: "Custom MCP servers", detail: "Python FastMCP and Cloudflare Workers" },
+	{ value: "8+", label: "Vendor platforms", detail: "One PostgreSQL entity graph" },
+	{ value: "260+", label: "PowerShell scripts", detail: "Endpoint automation in production" },
+	{ value: "19", label: "Merged pull requests", detail: "Contributions to CIPP for Microsoft 365" },
 ];
 
-// ── What I Do ──
 const roles = [
 	{
-		title: "Automation and integration engineering",
-		body: "I wire business tools together with N8n workflows, PowerShell, webhooks, and REST APIs to cut out manual handoffs across the MSP stack. I also build the MCP servers that give AI agents direct, governed access to those same systems.",
+		title: "IT operations",
+		body: "I train engineers and design the processes we use to dispatch tickets, escalate issues and manage changes. I look for where work piles up and start there.",
 	},
 	{
-		title: "IT strategy and client engagement",
-		body: "I advise clients through quarterly business reviews and technology roadmaps, and I design our sales process, proposals, and client materials. Every engagement starts with the client's constraints and goals, then draws a direct line from IT work to business outcomes.",
+		title: "Client strategy",
+		body: "I lead quarterly business reviews and work with clients on their technology plans. I also design our sales process and write proposals.",
 	},
 	{
-		title: "Cybersecurity and compliance",
-		body: "I build and run compliance programs grounded in real security: CMMC frameworks, incident response planning, secure configuration management, and security tooling rollouts. I care about red team and blue team thinking, and about making compliance meaningful rather than performative.",
+		title: "Security and compliance",
+		body: "I build compliance programs around CMMC requirements, plan for incidents and roll out security tools and configuration standards.",
 	},
 	{
-		title: "Operations and process design",
-		body: "I design internal operations, from dispatch workflows to change management, using Theory of Constraints and continuous improvement. The goal stays the same: make the work visible, clear the bottlenecks, and write processes the team actually follows.",
+		title: "Automation",
+		body: "I wire up our business tools with n8n, PowerShell, webhooks and REST APIs. That saves our engineers the trouble of moving data by hand.",
 	},
 	{
-		title: "AI platform and MCP architecture",
-		body: "I connect language models to live tools through 30+ custom FastMCP servers, a self-hosted MCP gateway I maintain as an open-source fork, OAuth 2.1 connectors on Cloudflare Workers, and an AI teammate in Microsoft Teams. Every write tool previews the change, reads back what landed, and leaves an audit trail.",
+		title: "AI infrastructure",
+		body: "I connect AI agents to our tools through the Model Context Protocol (MCP). I maintain an open-source gateway fork and build connectors with FastMCP and Cloudflare Workers.",
 	},
 	{
-		title: "Full-stack software and cloud infrastructure",
-		body: "I take internal platforms, web apps, Electron desktop software, and cloud environments from architecture to production: Terraform and GitOps, PostgreSQL entity graphs, FastAPI, Astro and React, Grafana and Loki. No handoff wall between the application and the infrastructure under it.",
+		title: "Software and cloud",
+		body: "I build web and desktop apps with FastAPI, Astro, React and Electron. I run the infrastructure with Terraform and GitOps, and monitor it with Grafana and Loki.",
 	},
 ];
 
-// ── Technical Expertise ──
 const skillCategories = [
 	{
 		name: "MSP & Business Stack",
@@ -303,75 +266,60 @@ const skillCategories = [
 	},
 ];
 
-// Split for the skills layout: the expert tier reads in ink, advanced in
-// muted, each as run-in text rather than a wall of pills.
 const levels = [
 	{ key: "sme", label: "Expert" },
 	{ key: "advanced", label: "Advanced" },
 ] as const;
 
-// ── How I Think ──
 const philosophy = [
 	{
 		headline: "Find the constraint first.",
-		body: "Every system has a bottleneck. Under the Theory of Constraints, improving anything other than the thing limiting throughput is an illusion. I run client IT strategy, internal operations, sales conversations, and my own task list through the same filter: what is the one thing holding this back?",
+		body: "What's the one thing holding this up? I use the Theory of Constraints to answer that question for a client's business, our help desk and my own to-do list.",
 	},
 	{
 		headline: "Make the work visible.",
-		body: "Unplanned work is the silent killer of IT operations. The Phoenix Project and improvement kata shaped how I work: every task should be visible, tracked, and intentional. When work is invisible, priorities are imaginary. The systems I build answer three questions: what are we doing, why, and what is blocked.",
+		body: "A quick favor still takes time. If nobody tracks it, we have no idea what it displaced. The Phoenix Project and improvement kata shaped how I track what we're doing, why and what's blocked.",
 	},
 	{
 		headline: "Build for control. Buy for sanity.",
-		body: "If a vendor solves the problem well and takes the maintenance off my team, buying is often the right call. When control and long-term ROI matter, and the integration layer is the product, I build. The automation platform I built on N8n exists because no off-the-shelf tool could tie our stack together the way we needed.",
+		body: "I'll happily pay a vendor to keep a maintenance job off my team's plate. I built our n8n platform because I couldn't buy the integrations we needed.",
 	},
 	{
-		headline: "Unknown is never okay.",
-		body: "Silent assumptions break production automation. When a cross-vendor diagnostic checks three network platforms and one does not answer, it reports the gap instead of returning green. Every write tool I ship separates plan from execute, reads back what landed, and logs to an audit ledger. Safety lives in code, not in a hopeful prompt.",
+		headline: "Call out what's missing.",
+		body: "If I query three network platforms and only two answer, the report had better say which one didn't respond. A green check would be misleading.",
 	},
 	{
-		headline: "Orchestrate the work. Keep state on disk.",
-		body: "AI-assisted engineering scales the way an operations team does. Lock the architecture and invariants first, isolate parallel streams in git worktrees, gate merges behind real tests and CI, and review every diff. Software and operations fail for the same reason: durable state living in someone's head instead of tracked files.",
+		headline: "Keep decisions in the repo.",
+		body: "I write down the architecture and the rules before I split work across AI agents. Each gets a separate Git worktree. I review the changes and require tests to pass before merging.",
 	},
 ];
 
-// ── Highlighted Work ──
-// "scoped access keys" is gone from the AI and MCP items on purpose: it
-// describes how the employer's access is gated.
+// Production work stays at capability level. No client names, internal links
+// or details of the employer's access controls belong on a public resume.
 const highlights = [
 	{
-		label: "Automation platform",
-		title: "Replaced our Zapier workflows with an N8n integration engine.",
-		body: "It processes PSA ticket webhooks, routes security alerts on the structure of their JSON payloads, enriches tickets with AI, and syncs billing data across systems. It replaced multiple Zapier workflows, cut manual handoffs, and gave us full control over how our tools talk. Not pretty code. Effective code, and it runs every day without complaint.",
+		title: "Automating Microsoft 365 onboarding",
+		body: "A rollout used to take a senior engineer more than 70 hours. I turned the recurring work into versioned templates for Conditional Access, Intune and Purview. I've also contributed fixes to CIPP for baselines, alerts, identity templates and SharePoint.",
 	},
 	{
-		label: "Constraint-based sales",
-		title: "Rebuilt our sales discovery around one question: what's your constraint?",
-		body: "I rebuilt the sales deck and discovery process around three business metrics (financial accuracy, operational efficiency, legal compliance), anchored by the Theory of Constraints. We ask prospects about their goals and constraints, then draw a direct line from IT to outcomes. It moved us from IT support company to strategic partner in every conversation.",
+		title: "Writing the operations playbook",
+		body: "I wrote our procedures for the help desk, dispatch, escalation and project management, then trained the team. I put together our master services agreement, services guide and documentation library. I also chose and rolled out our management and compliance tools.",
 	},
 	{
-		label: "Operations buildout",
-		title: "Wrote a growing MSP's operational playbook from scratch.",
-		body: "SOPs for helpdesk, dispatch, escalation, and project management. The MSA and services guide. Vendor evaluation and rollout from RMM to PSA to compliance tooling. The technical documentation library, engineer training, and the sales process. I didn't inherit a playbook. I wrote one, mostly solo under shifting priorities, then trained the team to run it.",
+		title: "Changing the first sales conversation",
+		body: "What's keeping you from hitting your goal? I rebuilt our sales process around that question. The answer helps me draw a direct line between an IT investment and financial accuracy, operational efficiency or legal compliance.",
 	},
 	{
-		label: "AI operations",
-		title: "Gave AI real hands on the MSP stack, then put it to work.",
-		body: "I built MCP servers across our PSA, RMM, documentation, M365, and voice systems behind a white-labeled gateway. On top of it run a production AI teammate in Microsoft Teams and the multi-agent orchestration harness that runs my daily operations. They read tickets, file documentation, and execute runbooks: governed, logged, and reviewed.",
+		title: "Replacing our Zapier workflows",
+		body: "The n8n workflows I built route security alerts based on their contents, add context to tickets with AI and keep billing records in sync across systems.",
 	},
 	{
-		label: "MCP and entity graph",
-		title: "Unified 8+ vendor platforms into one entity graph and 30+ MCP servers.",
-		body: "A monorepo of isolated FastMCP servers covers PSA, RMM, documentation, M365, security, billing, networking, and voice behind a self-hosted gateway. Underneath, a PostgreSQL entity graph merges users, endpoints, cameras, network gear, and inventory from 8+ vendor platforms through MAC address and identity resolution. Engineers and agents query one record instead of ten portals.",
+		title: "Putting AI to work in Microsoft Teams",
+		body: "Our Teams assistant and the agents I use daily can read tickets, file documentation and run procedures. I built MCP servers for ticketing, remote management, documentation, Microsoft 365 and voice. The tools preview changes, check the result and log it for review.",
 	},
 	{
-		label: "M365 policy-as-code",
-		title: "Turned a 70+ hour Microsoft 365 buildout into versioned baselines.",
-		body: "Multi-tenant Microsoft 365 onboarding used to be a manual senior-engineer project. Now it is versioned Conditional Access, Intune, and Purview baseline templates that apply cleanly to a fresh tenant. When the open-source tools I depend on have gaps, I fix them upstream: 19 merged pull requests to CIPP covering baselines, alerting, identity templates, and SharePoint.",
-	},
-	{
-		label: "Pro-bono nonprofit AI",
-		title: "Led a local nonprofit's Claude rollout and built the connectors it lacked.",
-		body: "I volunteered to lead a local nonprofit's rollout of Claude: org instructions, shared skills, and a staff governance playbook. Their volunteer management platform had no AI integration, so I built an OAuth 2.1 MCP connector suite on Cloudflare Workers that signs staff in with their existing Microsoft identity. Every write is previewed, confirmed, read back, and logged.",
+		title: "Helping a nonprofit roll out Claude",
+		body: "I volunteered to lead the rollout and wrote the shared instructions, skills and staff guide. Their volunteer platform had no AI integration, so I built OAuth 2.1 connectors on Cloudflare Workers. Staff sign in with Microsoft and confirm each change.",
 	},
 ];
 
@@ -393,237 +341,354 @@ const resolution = [
 ---
 
 <Layout
-	title="About | Alex Ivantsov, operations manager and systems engineer"
-	description="Operations manager and systems engineer: MSP operations, automation, AI tooling, cybersecurity, and IT strategy."
+	title="About Alex Ivantsov | Operations manager and systems engineer"
+	description="How I run IT operations at Umbrella IT Group, build software for engineers and contribute to open source."
 >
 	<Nav currentPath="/about" />
 
-	<main id="main">
-		<!-- Hero -->
-		<section class="mx-auto max-w-6xl px-5 md:px-8 pt-12 md:pt-20 pb-14 grid md:grid-cols-12 gap-10 md:gap-12 items-end">
-			<div class="md:col-span-8">
-				<p class="text-sm text-muted mb-5">Alex Ivantsov, about and experience</p>
-				<h1 class="display text-[clamp(2.4rem,5.2vw,4.25rem)] font-semibold leading-[1.02]">
-					{copy.headline}
-				</h1>
-				<p class="mt-6 text-lg md:text-xl text-muted prose-measure">{copy.sub}</p>
-			</div>
-			<div class="md:col-span-4">
-				<Image
-					src={profileImage}
-					alt="Alex Ivantsov"
-					widths={[300, 600]}
-					sizes="(min-width: 768px) 30vw, 60vw"
-					loading="eager"
-					transition:name="profile"
-					class="w-48 md:w-full md:max-w-[17rem] md:ml-auto rounded-md"
-				/>
-			</div>
-		</section>
-
-		<!-- Metrics -->
-		<section class="mx-auto max-w-6xl px-5 md:px-8">
-			<dl class="grid grid-cols-2 md:grid-cols-4 border-y border-rule">
-				{
-					scaleMetrics.map((m, i) => (
-						<div
-							class:list={[
-								"py-6 md:py-8 pr-4 md:px-6",
-								i % 2 === 1 && "pl-4 border-l border-rule",
-								i >= 2 && "border-t border-rule md:border-t-0",
-								i === 2 && "md:border-l",
-								i === 0 && "md:pl-0",
-							]}
-						>
-							<dt class="sr-only">{m.label}</dt>
-							<dd class="font-mono text-4xl md:text-5xl font-medium tracking-tight text-ink">{m.value}</dd>
-							<dd class="mt-2 font-semibold leading-snug">{m.label}</dd>
-							<dd class="mt-1 text-sm text-muted">{m.detail}</dd>
-						</div>
-					))
-				}
-			</dl>
-
-			<nav aria-label="On this page" class="flex flex-wrap gap-x-6 gap-y-2 py-6 text-sm">
-				<a href="#about" class="link">About</a>
-				<a href="#capabilities" class="link">What I do</a>
-				<a href="#one-record" class="link">One record</a>
-				<a href="#expertise" class="link">Technical expertise</a>
-				<a href="#principles" class="link">How I think</a>
-				<a href="#work" class="link">Shipped work</a>
-				<a href="/projects" class="link">Projects</a>
-			</nav>
-		</section>
-
-		<!-- About me -->
-		<section id="about" class="mx-auto max-w-6xl px-5 md:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-6 md:gap-12 scroll-mt-20">
-			<h2 class="md:col-span-4 display text-3xl md:text-4xl font-semibold">About</h2>
-			<div class="md:col-span-8 space-y-5 text-lg leading-relaxed">
-				{copy.aboutMe.map((p, i) => <p class:list={["prose-measure", i === 0 ? "text-ink" : "text-muted"]}>{p}</p>)}
-			</div>
-		</section>
-
-		<!-- What I do -->
-		<section id="capabilities" class="border-t border-rule scroll-mt-20">
-			<div class="mx-auto max-w-6xl px-5 md:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-6 md:gap-12">
-				<h2 class="md:col-span-4 display text-3xl md:text-4xl font-semibold">What I do</h2>
-				<div class="md:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-10">
-					{
-						roles.map((role) => (
-							<div>
-								<h3 class="text-lg font-semibold leading-snug">{role.title}</h3>
-								<p class="mt-2 text-muted leading-relaxed">{role.body}</p>
-							</div>
-						))
-					}
-				</div>
-			</div>
-		</section>
-
-		<!-- One record: the signature piece. Example data, labeled as such. -->
-		<section id="one-record" class="bg-surface scroll-mt-20">
-			<div class="mx-auto max-w-6xl px-5 md:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-6 md:gap-12">
-				<div class="md:col-span-4">
-					<h2 class="display text-3xl md:text-4xl font-semibold">One client, eight names</h2>
-					<p class="mt-4 text-muted leading-relaxed">
-						Every vendor platform knows the same client by a different ID and a
-						different spelling. The entity graph resolves them into one record,
-						so an engineer or an AI agent asks one question instead of opening a
-						portal per vendor.
-					</p>
-				</div>
-				<div class="md:col-span-8">
-					{/* Phones keep only the system and its name for the client, the two
-					    columns that make the point; IDs appear from sm up. There is no
-					    "matched on" column on purpose: per-system match keys would
-					    describe the production graph's design, which stays private. */}
-					<table class="w-full text-left text-sm">
-						<caption class="caption-top text-left pb-3 text-sm text-muted">
-							<span class="font-semibold text-ink">Example data.</span> Northwind Traders is a fictional company and every ID is invented.
-						</caption>
-						<thead>
-							<tr class="border-b border-ink/25 text-muted">
-								<th scope="col" class="py-2.5 pr-4 font-medium">System</th>
-								<th scope="col" class="hidden sm:table-cell py-2.5 pr-4 font-medium">Its ID</th>
-								<th scope="col" class="py-2.5 font-medium">Its name for the client</th>
-							</tr>
-						</thead>
-						<tbody class="font-mono text-[0.8rem]">
-							{
-								resolution.map((r) => (
-									<tr class="border-b border-rule">
-										<th scope="row" class="py-2.5 pr-4 font-sans text-sm font-medium text-ink">{r.system}</th>
-										<td class="hidden sm:table-cell py-2.5 pr-4 text-muted">{r.id}</td>
-										<td class="py-2.5 text-ink break-all">{r.name}</td>
-									</tr>
-								))
-							}
-						</tbody>
-						<tfoot>
-							<tr>
-								<th scope="row" class="pt-4 pr-4 font-sans text-sm font-semibold text-accent align-top">Entity graph</th>
-								<td class="hidden sm:table-cell pt-4 pr-4 font-mono text-[0.8rem] text-accent align-top">ent_7f3a91</td>
-								<td class="pt-4 align-top">
-									<span class="font-semibold text-base text-ink">Northwind Traders</span>
-									<span class="block text-sm text-muted mt-0.5">One record for its users, endpoints, cameras, network gear, and inventory</span>
-								</td>
-							</tr>
-						</tfoot>
-					</table>
-				</div>
-			</div>
-		</section>
-
-		<!-- Technical expertise -->
-		<section id="expertise" class="scroll-mt-20">
-			<div class="mx-auto max-w-6xl px-5 md:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-6 md:gap-12">
-				<div class="md:col-span-4">
-					<h2 class="display text-3xl md:text-4xl font-semibold">Technical expertise</h2>
-					<p class="mt-4 text-muted leading-relaxed">{copy.skillsIntro}</p>
-					<p class="mt-4 text-sm text-muted">
-						Each category lists two depths: <span class="text-ink font-semibold">Expert</span>,
-						where I am the subject matter expert, then <span class="text-ink font-semibold">Advanced</span>.
-					</p>
-				</div>
-				<dl class="md:col-span-8 border-t border-rule">
-					{
-						skillCategories.map((cat) => (
-							<div class="grid sm:grid-cols-8 gap-2 sm:gap-6 py-5 border-b border-rule">
-								<dt class="sm:col-span-2 font-semibold leading-snug">{cat.name}</dt>
-								<dd class="sm:col-span-6 space-y-2 leading-relaxed">
-									{levels.map((lvl) =>
-										cat[lvl.key].length > 0 && (
-											<p class:list={[lvl.key === "sme" ? "text-ink" : "text-muted"]}>
-												<span class="mr-2 text-xs font-semibold text-muted">{lvl.label}</span>
-												{cat[lvl.key].join(", ")}
-											</p>
-										)
-									)}
-								</dd>
-							</div>
-						))
-					}
-				</dl>
-			</div>
-		</section>
-
-		<!-- How I think -->
-		<section id="principles" class="border-t border-rule scroll-mt-20">
-			<div class="mx-auto max-w-6xl px-5 md:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-6 md:gap-12">
-				<h2 class="md:col-span-4 display text-3xl md:text-4xl font-semibold">How I think</h2>
-				<div class="md:col-span-8 space-y-10">
-					{
-						philosophy.map((block) => (
-							<div>
-								<p class="display text-2xl md:text-[1.75rem] font-semibold leading-tight">{block.headline}</p>
-								<p class="mt-3 text-muted leading-relaxed prose-measure">{block.body}</p>
-							</div>
-						))
-					}
-				</div>
-			</div>
-		</section>
-
-		<!-- Shipped work -->
-		<section id="work" class="border-t border-rule scroll-mt-20">
-			<div class="mx-auto max-w-6xl px-5 md:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-6 md:gap-12">
-				<div class="md:col-span-4">
-					<h2 class="display text-3xl md:text-4xl font-semibold">Work I'm proud of</h2>
-					<a href="/projects" class="link mt-4 inline-block text-sm font-medium">What I build outside the day job</a>
-				</div>
-				<ol class="md:col-span-8">
-					{
-						highlights.map((item, i) => (
-							<li class:list={["py-8", i > 0 && "border-t border-rule", i === 0 && "pt-0"]}>
-								<p class="text-sm font-semibold text-accent">{item.label}</p>
-								<h3 class="mt-2 text-xl md:text-2xl font-semibold leading-snug">{item.title}</h3>
-								<p class="mt-3 text-muted leading-relaxed prose-measure">{item.body}</p>
-							</li>
-						))
-					}
-				</ol>
-			</div>
-		</section>
-
-		<!-- Beyond work -->
-		<section id="beyond" class="border-t border-rule scroll-mt-20">
-			<div class="mx-auto max-w-6xl px-5 md:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-6 md:gap-12">
-				<h2 class="md:col-span-4 display text-3xl md:text-4xl font-semibold">Beyond work</h2>
-				<p class="md:col-span-8 text-lg text-muted leading-relaxed prose-measure">{copy.beyond}</p>
-			</div>
-		</section>
-
-		<!-- CTA -->
-		<section class="mx-auto max-w-6xl px-5 md:px-8">
-			<div class="border-t border-ink pt-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-				<p class="display text-2xl md:text-3xl font-semibold">{copy.cta}</p>
-				<div class="flex flex-wrap gap-3">
+	<main id="main" class="shell pb-20 md:pb-28">
+		<section id="about" class="profile">
+			<div>
+				<h1 class="display">Alex Ivantsov</h1>
+				<p class="mt-4 text-lg md:text-2xl font-medium text-accent text-balance">Operations manager at Umbrella IT Group</p>
+				<p class="mt-6 max-w-[49ch] text-lg md:text-xl leading-relaxed text-muted">
+					I started as a systems engineer at a managed IT provider. Today I lead
+					operations and still write code for the people who pick up the next
+					ticket. Sometimes that means a PowerShell script. Sometimes it means
+					getting eight different systems to agree on who the client is.
+				</p>
+				<div class="flex flex-wrap gap-3 mt-8">
 					<a href="mailto:alex@ivantsov.tech" class="btn btn-solid">Email me</a>
-					<a href="/projects" class="btn btn-quiet">See the projects</a>
+					<a href="/projects" class="btn btn-quiet">View projects</a>
 				</div>
 			</div>
+			<Image
+				src={profileImage}
+				alt="Alex Ivantsov"
+				widths={[320, 480, 768, 960]}
+				sizes="(min-width: 1200px) 384px, (min-width: 768px) 32vw, (min-width: 500px) 448px, 92vw"
+				loading="eager"
+				transition:name="profile"
+				class="portrait"
+			/>
 		</section>
+
+		<dl class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 border-y border-rule py-8 md:py-10">
+			{scaleMetrics.map((metric) => (
+				<div class="flex flex-col">
+					<dt class="mt-3 font-semibold leading-snug">{metric.label}</dt>
+					<dd class="order-first display text-4xl md:text-5xl">{metric.value}</dd>
+					<dd class="mt-1 text-sm text-muted">{metric.detail}</dd>
+				</div>
+			))}
+		</dl>
+
+		<div class="resume">
+			<nav aria-label="On this page" class="contents-nav">
+				<a href="#about">About me</a>
+				<a href="#capabilities">What I do</a>
+				<a href="#one-record">One client, eight names</a>
+				<a href="#work">Selected work</a>
+				<a href="#expertise">Technical skills</a>
+				<a href="#principles">How I think</a>
+				<a href="#beyond">Beyond work</a>
+			</nav>
+
+			<div class="min-w-0">
+				<section id="capabilities">
+					<h2 class="display">What I do</h2>
+					<div class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+						{roles.map((role) => (
+							<div>
+								<h3>{role.title}</h3>
+								<p class="body-copy">{role.body}</p>
+							</div>
+						))}
+					</div>
+				</section>
+
+				<section id="one-record">
+					<div class="flex items-center justify-between gap-6">
+						<h2 class="display">One client, eight names</h2>
+						<svg viewBox="0 0 140 80" fill="none" class="hidden sm:block w-32 shrink-0 text-accent" aria-hidden="true">
+							{resolution.map((_, i) => (
+								<g>
+									<path d={`M6 ${5 + 10 * i} C66 ${5 + 10 * i} 55 40 124 40`} stroke="currentColor" opacity=".55" />
+									<circle cx="6" cy={5 + 10 * i} r="2.5" fill="currentColor" />
+								</g>
+							))}
+							<circle cx="125" cy="40" r="13" stroke="currentColor" opacity=".45" />
+							<circle cx="125" cy="40" r="6" fill="currentColor" />
+						</svg>
+					</div>
+					<p class="prose-measure text-lg leading-relaxed text-muted">
+						The billing system calls a client Northwind Traders Inc. The network
+						tool calls it NWT-Main-Office. An engineer looking at a ticket needs to
+						know those two records belong together.
+					</p>
+					<p class="prose-measure text-lg leading-relaxed text-muted mt-4">
+						I built a PostgreSQL entity graph that matches identities and devices
+						across at least eight vendor platforms. Engineers and AI agents can look up the
+						client once and see the people, computers and network equipment that
+						belong to them.
+					</p>
+
+					{/* Keep match criteria private and drop the ID column on phones so
+					    the vendor names stay legible without a sideways scroll. */}
+					<div class="bg-surface rounded-2xl mt-7 p-4 sm:p-7">
+						<table class="w-full text-left text-sm">
+							<caption class="text-left text-muted pb-5">
+								<strong class="text-ink">Example data.</strong> Northwind Traders is a fictional company. All IDs are invented.
+							</caption>
+							<thead>
+								<tr class="text-muted">
+									<th scope="col">System</th>
+									<th scope="col" class="hidden sm:table-cell">ID</th>
+									<th scope="col">Client name</th>
+								</tr>
+							</thead>
+							<tbody>
+								{resolution.map((record) => (
+									<tr>
+										<th scope="row">{record.system}</th>
+										<td class="hidden sm:table-cell text-muted font-mono text-xs">{record.id}</td>
+										<td class="break-words">{record.name}</td>
+									</tr>
+								))}
+							</tbody>
+							<tfoot class="text-accent">
+								<tr>
+									<th scope="row">Entity graph</th>
+									<td class="hidden sm:table-cell font-mono text-xs">ent_7f3a91</td>
+									<td class="font-semibold">Northwind Traders</td>
+								</tr>
+							</tfoot>
+						</table>
+					</div>
+				</section>
+
+				<section id="work">
+					<h2 class="display">Selected work</h2>
+					<div class="space-y-8">
+						{highlights.map((item) => (
+							<div>
+								<h3>{item.title}</h3>
+								<p class="body-copy">{item.body}</p>
+							</div>
+						))}
+					</div>
+					<a href="/projects" class="link mt-6 inline-block">See the projects</a>
+				</section>
+
+				<section id="expertise">
+					<h2 class="display">Technical skills</h2>
+					{skillCategories.map((category) => (
+						<details class="border-t border-rule">
+							<summary>
+								{category.name}
+								<svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+									<path d="M3 10h14" />
+									<path class="vertical" d="M10 3v14" />
+								</svg>
+							</summary>
+							<dl class="pb-6 space-y-4">
+								{levels.map((level) => category[level.key].length > 0 && (
+									<div class="sm:grid sm:grid-cols-[6rem_1fr] gap-3">
+										<dt class="font-medium text-accent">{level.label}</dt>
+										<dd class="text-muted leading-relaxed">{category[level.key].join(", ")}</dd>
+									</div>
+								))}
+							</dl>
+						</details>
+					))}
+				</section>
+
+				<section id="principles">
+					<h2 class="display">How I think</h2>
+					<div class="space-y-8">
+						{philosophy.map((principle) => (
+							<div>
+								<h3>{principle.headline}</h3>
+								<p class="body-copy">{principle.body}</p>
+							</div>
+						))}
+					</div>
+				</section>
+
+				<section id="beyond">
+					<h2 class="display">Beyond work</h2>
+					<p class="prose-measure text-lg leading-relaxed text-muted">
+						Father first, engineer second. I run a Proxmox homelab with 18+
+						services and a fleet of AI agents in containers. My market signals
+						and options analytics project is past 2,500 commits. I also maintain
+						my own design system and cross-platform dotfiles, and publish
+						open-source tools for other sysadmins.
+					</p>
+					<p class="prose-measure text-lg leading-relaxed mt-4">
+						I learn best by running real systems and living with the consequences.
+					</p>
+					<div class="flex flex-wrap gap-3 mt-8">
+						<a href="mailto:alex@ivantsov.tech" class="btn btn-solid">Email me</a>
+						<a href="/projects" class="btn btn-quiet">View projects</a>
+					</div>
+				</section>
+			</div>
+		</div>
 	</main>
 
 	<Footer />
 </Layout>
+
+<style>
+	section {
+		scroll-margin-top: 1rem;
+	}
+
+	.profile {
+		display: grid;
+		align-items: center;
+		gap: 2rem;
+		padding-block: clamp(2.5rem, 6vw, 5.5rem);
+	}
+
+	h1 {
+		font-size: clamp(3rem, 7vw, 6.6rem);
+		line-height: 1.02;
+	}
+
+	.portrait {
+		width: min(100%, 28rem);
+		height: auto;
+		aspect-ratio: 6 / 5;
+		object-fit: cover;
+		object-position: 50% 28%;
+		border-radius: 1.15rem;
+	}
+
+	.resume {
+		display: grid;
+		align-items: start;
+		gap: 3rem;
+		margin-top: clamp(2rem, 6vw, 5rem);
+	}
+
+	.contents-nav {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 1.5rem;
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+
+	.contents-nav a {
+		padding-block: 0.6rem;
+	}
+
+	.contents-nav a:hover,
+	summary:hover,
+	details[open] summary {
+		color: var(--accent);
+	}
+
+	.resume section + section {
+		margin-top: clamp(2.5rem, 5vw, 4rem);
+		padding-top: clamp(2.5rem, 5vw, 4rem);
+		border-top: 1px solid var(--rule);
+	}
+
+	h2 {
+		font-size: clamp(2.1rem, 4vw, 3.4rem);
+		line-height: 1.06;
+		margin-bottom: 2rem;
+	}
+
+	h3 {
+		font-weight: 600;
+		font-size: 1.3rem;
+		line-height: 1.25;
+		letter-spacing: -0.025em;
+	}
+
+	.body-copy {
+		margin-top: 0.5rem;
+		color: var(--muted);
+		line-height: 1.65;
+		max-width: 70ch;
+		text-wrap: pretty;
+	}
+
+	th, td {
+		padding-block: 0.75rem;
+		border-bottom: 1px solid var(--rule);
+		overflow-wrap: anywhere;
+	}
+
+	th {
+		font-weight: 500;
+	}
+
+	tr > :not(:last-child) {
+		padding-right: 0.75rem;
+	}
+
+	tfoot tr > * {
+		border: none;
+		padding-bottom: 0;
+	}
+
+	summary {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		padding-block: 1.15rem;
+		font-size: 1.1rem;
+		font-weight: 600;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker,
+	details[open] .vertical {
+		display: none;
+	}
+
+	summary svg {
+		flex-shrink: 0;
+		color: var(--accent);
+	}
+
+	@media (min-width: 48rem) {
+		.profile {
+			grid-template-columns: 1.8fr 1fr;
+			gap: 6%;
+		}
+
+		.portrait {
+			width: min(100%, 24rem);
+			aspect-ratio: auto;
+			justify-self: end;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.resume {
+			grid-template-columns: 1fr 2.6fr;
+			gap: 6%;
+		}
+
+		.contents-nav {
+			flex-direction: column;
+			align-items: flex-start;
+			border-left: 1px solid var(--rule);
+			padding-left: 1.5rem;
+		}
+	}
+
+	@media (min-width: 64rem) and (min-height: 34rem) {
+		.contents-nav {
+			position: sticky;
+			top: 7rem;
+		}
+	}
+</style>

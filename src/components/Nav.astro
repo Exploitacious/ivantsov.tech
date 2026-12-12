@@ -4,6 +4,7 @@ import Icon from "./Icon.astro";
 
 interface Props { currentPath?: string }
 const { currentPath } = Astro.props;
+const contactHref = currentPath ? "#connect" : "/#connect";
 const links = [
 	{ label: "Home", href: "/" },
 	{ label: "Projects", href: "/projects" },
@@ -22,7 +23,7 @@ const links = [
 			{links.map(({ label, href }) => (
 				<a href={href} aria-current={href === currentPath ? "page" : undefined}>{label}</a>
 			))}
-			<a class="contact-mobile" href="/#connect">Get in touch <Icon name="upRight" size={16} /></a>
+			<a class="contact-mobile" href={contactHref}>Get in touch <Icon name="upRight" size={16} /></a>
 		</nav>
 
 		<div class="controls">
@@ -30,7 +31,7 @@ const links = [
 				<span class="sun"><Icon name="sun" size={21} /></span>
 				<span class="moon"><Icon name="moon" size={21} /></span>
 			</button>
-			<a class="contact" href="/#connect">Get in touch <Icon name="upRight" size={16} /></a>
+			<a class="contact" href={contactHref}>Get in touch <Icon name="upRight" size={16} /></a>
 			<button type="button" class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="navigation">
 				<Icon name="menu" size={24} />
 				<Icon name="close" size={24} />

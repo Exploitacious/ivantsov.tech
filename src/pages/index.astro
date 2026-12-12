@@ -6,19 +6,15 @@ import Footer from "../components/Footer.astro";
 import Icon from "../components/Icon.astro";
 import Landscape from "../components/Landscape.astro";
 import Northwind from "../components/Northwind.astro";
-import Ridge from "../components/Ridge.astro";
+import Contact from "../components/Contact.astro";
 import ProjectArt from "../components/ProjectArt.astro";
+import { profiles, email } from "../data/contact";
 import { featured } from "../data/projects";
 import portrait from "../assets/images/Alex.jpg";
 import iliana from "../assets/images/Iliana.jpg";
 import family from "../assets/images/Family.jpg";
 
-const social = [
-	{ name: "GitHub", icon: "github", url: "https://github.com/Exploitacious" },
-	{ name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/alex-ivan-sov/" },
-	{ name: "Email Alex", icon: "mail", url: "mailto:alex@ivantsov.tech" },
-] as const;
-
+const social = [...profiles, { name: "Email Alex", icon: "mail", url: `mailto:${email}` }] as const;
 const giftCode = "X9V-A82";
 const familyLinks = [
 	{
@@ -128,19 +124,7 @@ const familyLinks = [
 			</div>
 		</section>
 
-		<section class="connect bg-surface" id="connect">
-			<div class="vista"><Ridge cabin /></div>
-			<div class="shell">
-				<h2 class="display">Get in touch<span class="text-accent">.</span></h2>
-				<a class="email" href="mailto:alex@ivantsov.tech">alex@ivantsov.tech <Icon name="upRight" size={24} /></a>
-				<div class="flex flex-wrap items-center gap-x-4 sm:gap-x-7 gap-y-4 mt-5">
-					<a class="btn btn-solid" href="https://umbrellaitgroup.com/contact-us/">Work with me <Icon name="upRight" size={18} /></a>
-					{social.slice(0, 2).map(({ name, url }) => (
-						<a class="more" href={url}>{name} <Icon name="upRight" size={16} /></a>
-					))}
-				</div>
-			</div>
-		</section>
+		<Contact />
 	</main>
 	<Footer />
 </Layout>
@@ -251,17 +235,7 @@ const familyLinks = [
 		gap: 1rem;
 	}
 	.section-top { margin-bottom: 2rem; flex-wrap: wrap; }
-	.more, .email {
-		min-height: 2.75rem;
-		display: inline-flex;
-		align-items: center;
-		gap: .55rem;
-		font-weight: 550;
-		color: var(--accent);
-		padding-block: .5rem;
-	}
-	.more :global(svg), .email :global(svg), h3 :global(svg) { transition: transform .22s; }
-	.more:hover :global(svg) { transform: translateX(4px); }
+	h3 :global(svg) { transition: transform .22s; }
 	h3 {
 		margin-block: 1.25rem .55rem;
 		font-size: clamp(1.36rem, 1.85vw, 1.8rem);
@@ -271,7 +245,7 @@ const familyLinks = [
 	}
 	h3 :global(svg) { color: var(--muted); }
 	.project:hover h3, .project:hover h3 :global(svg) { color: var(--accent); }
-	.project:hover h3 :global(svg), .email:hover :global(svg) { transform: translate(2px, -2px); }
+	.project:hover h3 :global(svg) { transform: translate(2px, -2px); }
 	.project p, .family p {
 		color: var(--muted);
 		line-height: 1.6;
@@ -317,8 +291,7 @@ const familyLinks = [
 		.gift button { display: none; }
 		.gift code { border-radius: .55rem; }
 	}
-	.story, .connect { border-block-start: 1px solid var(--rule); }
-	.story { padding-block: 2.75rem; border-bottom: 1px solid var(--rule); }
+	.story { padding-block: 2.75rem; border-block: 1px solid var(--rule); }
 	.story .shell { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 2rem; }
 	.story .more { margin-top: .9rem; }
 	.story p {
@@ -329,15 +302,6 @@ const familyLinks = [
 		margin-top: 1.25rem;
 		color: var(--muted);
 	}
-	.connect {
-		position: relative;
-		isolation: isolate;
-		padding-block: clamp(3rem, 5vw, 5rem);
-		background-image: radial-gradient(ellipse 52% 90% at 79% 100%, color-mix(in srgb, var(--accent) 26%, transparent), transparent);
-	}
-	.vista { position: absolute; right: 0; bottom: 0; width: min(68%, 75rem); z-index: -1; }
-	.connect h2 { font-size: clamp(2.7rem, 5.4vw, 5rem); }
-	.email { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -.035em; }
 	@media (min-width: 55.01rem) and (max-width: 68rem) {
 		h1 { font-size: clamp(3.2rem, 6.4vw, 4.4rem); }
 		.intro p { max-width: 46vw; font-size: 1.125rem; }
@@ -364,12 +328,8 @@ const familyLinks = [
 		.actions .btn { font-size: .93rem; padding-inline: 1.05rem; gap: .55rem; min-height: 2.95rem; }
 		.social { gap: .1rem; }
 		.social a { color: var(--ink); }
-		.connect { padding-bottom: 30vw; }
-		.vista { width: 100%; }
 	}
 	@media (max-width: 47.99rem) {
-		.connect .btn { font-size: .94rem; padding-inline: 1rem; }
-		.connect .more { gap: .3rem; font-size: .94rem; }
 		.section-top { margin-bottom: 1.25rem; gap: .5rem; }
 		.section-top .more { font-size: .9rem; gap: .35rem; }
 		.section-heading { font-size: clamp(1.55rem, 7.1vw, 2.25rem); }

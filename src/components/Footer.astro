@@ -1,14 +1,14 @@
 ---
 import Brand from "./Brand.astro";
 import Icon from "./Icon.astro";
+import { profiles, email } from "../data/contact";
 
 const links = [
 	{ label: "Projects", href: "/projects" },
 	{ label: "About", href: "/about" },
 	{ label: "Family", href: "/#family" },
-	{ label: "GitHub", href: "https://github.com/Exploitacious" },
-	{ label: "LinkedIn", href: "https://www.linkedin.com/in/alex-ivan-sov/" },
-	{ label: "Email", href: "mailto:alex@ivantsov.tech" },
+	...profiles.map(({ name, url }) => ({ label: name, href: url })),
+	{ label: "Email", href: `mailto:${email}` },
 ];
 ---
 
@@ -35,12 +35,12 @@ const links = [
 	}
 	.shell {
 		display: grid;
-		grid-template-columns: 1fr auto auto;
+		grid-template-columns: auto 1fr auto;
 		gap: 1.5rem;
 		align-items: center;
 		padding-block: 2.25rem;
 	}
-	nav { display: flex; gap: clamp(.8rem, 1.5vw, 1.5rem); }
+	nav { display: flex; gap: clamp(1rem, 2.5vw, 2rem); }
 	a {
 		display: inline-flex;
 		align-items: center;
@@ -53,9 +53,9 @@ const links = [
 	.top:hover { border-color: currentColor; }
 	@media (max-width: 50rem) {
 		.shell { grid-template-columns: 1fr auto; gap: 1.25rem; padding-block: 1.5rem; }
-		nav { grid-area: 2 / 1 / 3 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
-		nav a { justify-content: center; }
-		nav a:nth-child(3n + 1) { justify-content: start; }
-		nav a:nth-child(3n) { justify-content: end; }
+		nav { grid-area: 2 / 1 / 3 / -1; }
+	}
+	@media (max-width: 42rem) {
+		nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
 	}
 </style>

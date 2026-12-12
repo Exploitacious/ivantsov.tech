@@ -1,0 +1,57 @@
+---
+import Icon from "./Icon.astro";
+import Ridge from "./Ridge.astro";
+import { profiles, email } from "../data/contact";
+
+interface Props {
+	heading?: string;
+	punctuation?: "." | "?";
+	action?: string;
+	href?: string;
+}
+
+const {
+	heading = "Get in touch",
+	punctuation = ".",
+	action = "Work with me",
+	href = "https://umbrellaitgroup.com/contact-us/",
+} = Astro.props;
+---
+
+<section class="connect bg-surface" id="connect">
+	<div class="vista"><Ridge cabin /></div>
+	<div class="shell">
+		<h2 class="display">{heading}<span class="text-accent">{punctuation}</span></h2>
+		<a class="email more" href={`mailto:${email}`}>{email} <Icon name="upRight" size={24} /></a>
+		<div class="flex flex-wrap items-center gap-x-4 sm:gap-x-7 gap-y-2 mt-5">
+			<a class="btn btn-solid" href={href}>{action} <Icon name={href.startsWith("/") ? "arrow" : "upRight"} size={18} /></a>
+			<div class="flex gap-x-4 sm:gap-x-7">
+				{profiles.map(({ name, url }) => (
+					<a class="more" href={url}>{name} <Icon name="upRight" size={16} /></a>
+				))}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.connect {
+		position: relative;
+		isolation: isolate;
+		border-top: 1px solid var(--rule);
+		padding-block: clamp(3rem, 5vw, 5rem);
+		background-image: radial-gradient(ellipse 52% 90% at 79% 100%, color-mix(in srgb, var(--accent) 26%, transparent), transparent);
+	}
+	.vista { position: absolute; right: 0; bottom: 0; width: min(68%, 75rem, 100% - 24rem); z-index: -1; }
+	.connect h2 { font-size: clamp(2.7rem, 5.4vw, 5rem); }
+	.email { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -.035em; }
+	.email:hover :global(svg) { transform: translate(2px, -2px); }
+	@media (max-width: 55rem) {
+		.connect { padding-bottom: 30vw; }
+		.vista { width: 100%; }
+	}
+	@media (max-width: 47.99rem) {
+		.connect .btn { font-size: .94rem; padding-inline: 1rem; }
+		.connect .more:not(.email) { gap: .3rem; font-size: .94rem; }
+	}
+</style>

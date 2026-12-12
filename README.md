@@ -57,14 +57,21 @@ When upgrading, confirm the command reports the number of files checked.
 3. Pause the landscape, reload, then resume it. The pause choice should
    persist and the control should report its pressed state.
 4. Scroll to the Northwind example on Home and About. Check that all eight
-   lines reach the compass. With reduced motion enabled, the completed
-   diagram should be visible, the landscape still and its control absent.
+   client names match the table and the lines reach the compass. At 320px
+   only the tenant domain should need an ellipsis. With reduced motion enabled,
+   the completed diagram should be visible, the landscape still and its
+   control absent.
 5. Try the menu with a keyboard, including Escape. Follow Family and Get
    in touch, then check the project anchors and About skills disclosures.
    The first skill category starts open. On phones, both the contents
-   links and the record table should scroll within the page.
+   links and the record table should scroll within the page. Check that
+   scrolling to the end exposes the last link and the ID column.
 6. Test the Ugift copy button with clipboard access allowed and blocked.
    If blocked, the code should be selected for manual copying.
+7. Check the daylight ridges at 390, 768 and 1440px. The hills should slope
+   down into the page without a vertical edge. On Projects at 768px, the
+   featured illustrations should fill the card width. At that size, both
+   SMS pages should align with the header and footer links should fit one row.
 
 ## Deploy
 
@@ -105,8 +112,9 @@ What that means in practice:
   Logo geometry and the standalone assets stay the same.
 - `src/components/AlpineScene.astro` draws the two palettes of the same
   mountain scene. `Landscape.astro` handles the crop, pause control and
-  offscreen behavior. `Ridge.astro` draws the smaller landscape on Projects
-  and Home. `ProjectArt.astro` and `ProjectGlyph.astro` illustrate the index.
+  offscreen behavior. `Ridge.astro` draws the Projects header and the cabin
+  in `Contact.astro` on Home, Projects and About. Contact links live in
+  `src/data/contact.ts`. `ProjectArt.astro` and `ProjectGlyph.astro` illustrate the index.
   SVG IDs must be unique across the document, including the two IVA marks.
 - `src/components/Northwind.astro` and the About table share eight fictional
   records from `src/data/northwind.ts`. Keep real client data out of both.

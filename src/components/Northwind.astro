@@ -3,6 +3,8 @@ import { resolution } from "../data/northwind";
 interface Props { compact?: boolean }
 const { compact } = Astro.props;
 
+const names = resolution.map(record => `${record.system} (${record.name})`).join(", ");
+
 // Paths share their coordinates with the eight evenly spaced chip centers.
 // On phones, route each pair down the center gutter to the same compass.
 const lines = resolution.map((_, i) => {
@@ -17,13 +19,13 @@ const lines = resolution.map((_, i) => {
 });
 ---
 
-<div class="northwind" role="img" aria-label="Eight system records, including PSA 29184 and RMM NORTHWIND-TRADERS, point to one fictional client, Northwind Traders.">
+<div class="northwind" role="img" aria-label={`Eight systems use different names for one fictional client, Northwind Traders. ${names}.`}>
 	<div class:list={["diagram", { compact }]} aria-hidden="true">
 		<div class="records font-mono">
 			{resolution.map(record => (
 				<div class="record">
-					<span>{record.short ?? record.system}</span>
-					{record.showName ? record.name : record.id}
+					<span class="system">{record.short ?? record.system}</span>
+					<span class="name" title={record.name}>{record.name}</span>
 				</div>
 			))}
 		</div>
@@ -81,7 +83,7 @@ const lines = resolution.map((_, i) => {
 		position: relative;
 		isolation: isolate;
 		display: grid;
-		grid-template-columns: clamp(14rem, 38%, 16.5rem) 1fr calc(2 * var(--radius));
+		grid-template-columns: clamp(16rem, 51%, 22.5rem) 1fr calc(2 * var(--radius));
 		align-items: center;
 	}
 	.compact { --height: 17.5rem; }
@@ -99,7 +101,7 @@ const lines = resolution.map((_, i) => {
 		grid-auto-rows: 1fr;
 		align-items: center;
 		height: var(--height);
-		font-size: clamp(.75rem, 2cqi, .875rem);
+		font-size: clamp(.75rem, 1.96cqi, .875rem);
 	}
 	.record {
 		display: flex;
@@ -111,8 +113,9 @@ const lines = resolution.map((_, i) => {
 		border: 1px solid var(--rule);
 		padding-inline: .8rem;
 	}
-	.record span { color: var(--accent); }
-	.record span::after { content: "·"; color: var(--muted); margin-inline: .55em; }
+	.system { flex: none; color: var(--accent); }
+	.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+	.system::after { content: "·"; color: var(--muted); margin-inline: .55em; }
 	.record::after {
 		content: "";
 		position: absolute;
@@ -165,7 +168,7 @@ const lines = resolution.map((_, i) => {
 	@keyframes settle { from { transform: scale(.8); opacity: .5; } }
 	@container (max-width: 32rem) {
 		.diagram {
-			--height: 15rem;
+			--height: 17rem;
 			--gap: 3.5rem;
 			grid-template-columns: 1fr;
 			padding-bottom: 2rem;
@@ -176,11 +179,12 @@ const lines = resolution.map((_, i) => {
 			align-items: start;
 			justify-content: center;
 			padding-inline: .55rem;
-			font-size: clamp(.6rem, 3.45cqi, .82rem);
+			font-size: clamp(.6875rem, 3.45cqi, .8125rem);
+			line-height: 1.22;
 			letter-spacing: -.02em;
-			white-space: nowrap;
 		}
-		.record span::after { content: none; }
+		.name { white-space: normal; text-wrap: balance; }
+		.system::after { content: none; }
 		.record:nth-child(even)::after { left: -4px; }
 		.paths {
 			position: absolute;
@@ -200,7 +204,7 @@ const lines = resolution.map((_, i) => {
 		.diagram { --gap: 2.75rem; }
 		.record { padding-inline: .36rem; }
 	}
-	@container (max-width: 16.5rem) {
+	@container (max-width: 17.5rem) {
 		.diagram { --gap: 2.25rem; }
 		.record { padding-inline: .25rem; }
 	}

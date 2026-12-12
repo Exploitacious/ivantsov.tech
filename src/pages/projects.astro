@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
+import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import Icon from "../components/Icon.astro";
 import ProjectArt from "../components/ProjectArt.astro";
@@ -42,12 +43,14 @@ import { collections, groups, isPrivate } from "../data/projects";
 							<article class="project" id={project.id}>
 								{project.art && <ProjectArt art={project.art} />}
 								<div class="description">
-									<div class="heading">
-										{project.glyph && <ProjectGlyph glyph={project.glyph}/>}
-										<h3>{project.name}</h3>
-										{isPrivate(project) && <span class="badge">Private</span>}
+									<div class="overview">
+										<div class="heading">
+											{project.glyph && <ProjectGlyph glyph={project.glyph}/>}
+											<h3>{project.name}</h3>
+											{isPrivate(project) && <span class="badge">Private</span>}
+										</div>
+										<p class="summary">{project.summary}</p>
 									</div>
-									<p class="summary">{project.summary}</p>
 									<p class="detail">{project.detail}</p>
 									<ul class="stack font-mono" aria-label="Technology">
 										{project.stack.map(item => <li>{item}</li>)}
@@ -68,14 +71,8 @@ import { collections, groups, isPrivate } from "../data/projects";
 					</div>
 				</section>
 			))}
-			<div class="cta">
-				<h2 class="display section-heading">Want to talk shop?</h2>
-				<div class="flex flex-wrap gap-3">
-					<a href="mailto:alex@ivantsov.tech" class="btn btn-solid">Email me <Icon name="mail" size={18} /></a>
-					<a href="/about" class="btn btn-quiet">More about me</a>
-				</div>
-			</div>
 		</div>
+		<Contact heading="Using my code" punctuation="?" action="More about me" href="/about" />
 	</main>
 	<Footer />
 </Layout>
@@ -88,7 +85,7 @@ import { collections, groups, isPrivate } from "../data/projects";
 		border-bottom: 1px solid var(--rule);
 		background: linear-gradient(115deg, var(--paper) 20%, var(--surface));
 	}
-	.vista { position: absolute; right: 0; bottom: 0; width: min(65%, 72rem); z-index: -1; }
+	.vista { position: absolute; right: 0; bottom: 0; width: min(65%, 72rem, 100% - 31rem); z-index: -1; }
 	h1 { font-size: clamp(3.6rem, 7vw, 6.6rem); }
 	.intro p { text-wrap: pretty; }
 	nav {
@@ -140,8 +137,8 @@ import { collections, groups, isPrivate } from "../data/projects";
 		border-bottom-right-radius: 0;
 	}
 	.description { display: flex; flex-direction: column; flex: 1; padding: clamp(1.25rem, 2vw, 2rem); }
-	.heading { display: flex; align-items: center; gap: 1rem; }
-	.heading :global(svg) { flex-shrink: 0; }
+	.heading { display: flex; align-items: flex-start; gap: 1rem; }
+	.heading :global(svg) { flex-shrink: 0; margin-block: -.4rem; }
 	h3 { font-size: clamp(1.45rem, 1.9vw, 1.8rem); letter-spacing: -.035em; font-weight: 610; line-height: 1.2; }
 	.badge, li {
 		font-size: .81rem;
@@ -165,34 +162,26 @@ import { collections, groups, isPrivate } from "../data/projects";
 		font-weight: 550;
 	}
 	.source:hover { text-decoration: underline; text-underline-offset: .25em; }
-	.cta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.5rem;
-		align-items: center;
-		justify-content: space-between;
-		padding-block: clamp(3rem, 6vw, 5.5rem);
-	}
+	.catalog { padding-bottom: clamp(3rem, 6vw, 5.5rem); }
 	@media (min-width: 48rem) {
-		section:not(#featured) article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+		section:not(#featured) article:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+		}
 		section:not(#featured) article:last-child:nth-child(odd) .description {
 			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: 2fr 3fr;
 			column-gap: 2.5rem;
 			align-items: start;
+
+			.overview { grid-row: 1 / span 3; }
+			.detail { margin-top: 0; }
+			.source { justify-self: start; }
 		}
-		section:not(#featured) article:last-child:nth-child(odd) .detail { grid-area: 1 / 2 / 4; margin-top: 0; }
-		section:not(#featured) article:last-child:nth-child(odd) .stack { margin-top: 1rem; }
-		section:not(#featured) article:last-child:nth-child(odd) .source { grid-column: 2; justify-self: start; }
 	}
 	@media (max-width: 63.99rem) {
 		#featured .cards { grid-template-columns: 1fr; }
 		.intro { padding-bottom: 24vw; }
 		.vista { width: 85%; }
-	}
-	@media (min-width: 48rem) and (max-width: 63.99rem) {
-		#featured article { flex-direction: row; align-items: center; padding-left: 1.25rem; }
-		#featured article :global(.art) { width: 34%; border-radius: .8rem; }
 	}
 	@media (max-width: 47.99rem) {
 		.cards { grid-template-columns: 1fr; }
@@ -202,8 +191,7 @@ import { collections, groups, isPrivate } from "../data/projects";
 		.intro { padding-bottom: 30vw; }
 	}
 	@media (max-width: 27rem), (min-width: 48rem) and (max-width: 59rem) {
-		.heading { gap: .65rem; flex-wrap: wrap; }
-		.heading :global(svg) { width: 2.4rem; height: 2.4rem; }
-		.heading:has(svg) h3 { width: 100%; order: 1; }
+		.heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
+		.heading :global(svg) { grid-column: 1 / -1; width: 2.4rem; height: 2.4rem; margin-block: 0; }
 	}
 </style>

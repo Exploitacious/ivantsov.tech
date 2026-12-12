@@ -1,0 +1,175 @@
+---
+import type { Project } from "../data/projects";
+interface Props { art: NonNullable<Project["art"]> }
+const { art } = Astro.props;
+
+const stars = [[87,66,4],[160,94,2],[491,58,3],[600,101,2],[462,126,2],[545,75,6],[52,122,2],[128,41,2]];
+const pines = [[15,274,1.3],[51,281,.85],[84,268,.48],[112,274,.6],[160,278,.42],[491,282,.48],[513,284,.6],[568,258,.73],[592,253,1.1],[627,242,1.45]];
+---
+
+<svg class:list={["art", art]} viewBox="0 0 640 320" fill="none" aria-hidden="true">
+	{/* The same lake and tree line at three different hours. */}
+	<defs>
+		<linearGradient id={`${art}-sky`} x2="0" y2="1">
+			<stop stop-color="var(--sky)" />
+			<stop offset="1" stop-color="var(--light)" />
+		</linearGradient>
+		<path id={`${art}-pine`} d="M-2 0v-12l-19 5 14-21-11 4 13-23-7 3 12-34 12 34-7-3 13 23-11-4 15 21-20-5V0Z"/>
+	</defs>
+	<path fill={`url(#${art}-sky)`} d="M0 0H640V320H0Z"/>
+	<g fill="var(--ice)">
+		{stars.map(([x,y,r]) => <path transform={`translate(${x} ${y}) scale(${r})`} d="M0-1.2.23-.2 1 0 .23.2 0 1.2-.23.2-1 0-.23-.2Z"/>)}
+	</g>
+	<path fill="var(--haze)" d="M0 130h122l-21-5-18-1-10-6-30-1-15 7-28 3ZM402 103h166l-26-4-17-2-13-5-34 2-12 6Z"/>
+	<path fill="var(--far)" d="M0 155 38 123 97 182 147 173 245 206 330 166 421 202 492 153 536 176 611 120 640 144V320H0Z"/>
+	<path fill="var(--mid)" d="M0 173 75 197 123 146 143 139 159 119 215 183 296 225 464 184 508 155 552 197 580 181 640 145V320H0Z"/>
+	<path fill="var(--haze)" d="M104 166 123 146 143 139 159 119 215 183 177 159 180 174 156 146 139 160 143 149ZM472 179l36-24 44 42-42-27-9 9 2-7Z"/>
+	<path fill="var(--deep)" d="M0 183 68 205 130 187 231 225 316 230 411 212 503 221 558 199 640 187V320H0Z"/>
+	<path fill="var(--mid)" d="M0 234H640V320H0Z"/>
+	<path stroke="var(--light)" stroke-width="2" opacity=".65" d="M54 244h99m12 19h47m-3 20h77m174-39h66m-120 33h70m-175 15h76m63-34h66"/>
+	<g fill="var(--forest)">
+		{pines.map(([x,y,s]) => <use href={`#${art}-pine`} transform={`translate(${x} ${y}) scale(${s})`} />)}
+		<path d="M0 229 92 257 134 262 192 279 325 292 425 285 555 244 640 220V320H0Z"/>
+	</g>
+
+	{art === "terminal" && (
+		<g>
+			<rect x="236" y="44" width="239" height="155" rx="12" fill="var(--mid)" stroke="var(--light)" stroke-width="3"/>
+			<path d="M263 65h180m-59 22h60m-53 17h31" stroke="var(--ice)" stroke-width="5" stroke-linecap="round"/>
+			<g class="middle">
+				<rect x="202" y="78" width="239" height="155" rx="12" fill="var(--deep)" stroke="var(--light)" stroke-width="3"/>
+				<path d="M227 98h163m11 36h21m-21 19h21m-21 19h21" stroke="var(--light)" stroke-width="5" stroke-linecap="round"/>
+			</g>
+			<g class="front">
+				<rect x="166" y="112" width="240" height="156" rx="12" fill="var(--forest)" stroke="var(--ice)" stroke-width="3"/>
+				<path d="M168 147v-23a10 10 0 0 1 10-10h216a10 10 0 0 1 10 10v23Z" fill="var(--light)"/>
+				<path d="M404 147 268 266h126a10 10 0 0 0 10-10Z" fill="var(--deep)"/>
+				{[188,204,220].map(x => <circle cx={x} cy="131" r="4.3" fill="var(--forest)"/>)}
+				<path d="m233 179 39 28-39 28" stroke="var(--ice)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+				<path class="prompt" d="M291 232h46" stroke="var(--light)" stroke-width="11" stroke-linecap="round"/>
+			</g>
+		</g>
+	)}
+
+	{art === "egg" && (
+		<g>
+			<ellipse cx="320" cy="277" rx="108" ry="8" fill="var(--forest)" opacity=".65"/>
+			<path fill="var(--deep)" d="M243 135 311 75 398 125 402 186 304 207 237 175Z"/>
+			<path fill="var(--ice)" d="m321 121 4 12 11 4-11 3-4 12-4-12-11-3 11-4ZM279 144l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+			<g class="front">
+				<path fill="var(--light)" d="M229 137Q241 79 279 48L302 36 323 33 353 40Q394 61 410 137L375 115 353 148 314 117 291 145 260 113Z"/>
+				<path fill="var(--ice)" d="M229 137Q241 79 279 48L302 36 323 33 294 62 260 113Z"/>
+				<path fill="var(--mid)" d="M291 145 294 62 323 33 314 117ZM314 117 353 40 375 115 353 148Z"/>
+				<path fill="var(--deep)" d="M375 115 353 40Q394 61 410 137ZM260 113 294 62 291 145Z"/>
+				<path stroke="var(--ice)" stroke-width="3" d="m229 137 31-24 31 32 23-28 39 31 22-33 35 22"/>
+			</g>
+			<path fill="var(--mid)" d="M225 180 260 148 289 183 318 152 352 182 377 150 415 176Q417 250 345 272L316 276 287 270Q230 251 225 180Z"/>
+			<path fill="var(--light)" d="M225 180 260 148 289 183 318 152 299 219 249 210Z"/>
+			<path fill="var(--ice)" d="M225 180 260 148 249 210Z"/>
+			<path fill="var(--deep)" d="M318 152 352 182 345 217 316 276 299 219ZM415 176 377 150 389 233Q415 213 415 176Z"/>
+			<path fill="var(--forest)" d="m345 217 44 16Q368 272 316 276ZM389 233 377 150 352 182Z"/>
+			<path fill="var(--mid)" d="m249 210 50 9 17 57-29-6Z"/>
+			<path fill="var(--deep)" d="M225 180 249 210 287 270Q230 251 225 180Z"/>
+			<path stroke="var(--ice)" stroke-width="3" d="m225 180 35-32 29 35 29-31 34 30 25-32 38 26"/>
+			<g class="shards" fill="var(--light)">
+				<path d="M204 141 184 114 211 118ZM427 95 450 83 437 109ZM387 42 401 26 406 48Z"/>
+				<path fill="var(--ice)" d="M204 141 184 114 202 122ZM427 95 450 83 437 96ZM387 42 401 26 397 40Z"/>
+			</g>
+		</g>
+	)}
+
+	{art === "servers" && (
+		<g>
+			<path d="M199 250h244v18H199Z" fill="var(--forest)"/>
+			{[0,1,2].map(i => (
+				<g transform={`translate(0 ${202 - i * 65})`}>
+					<g class:list={{ front: i === 2, middle: i === 1 }}>
+						<path fill="var(--light)" d="M193 0 224-20H420L447 0Z"/>
+						<rect x="192" width="256" height="59" rx="5" fill="var(--forest)" stroke="var(--light)" stroke-width="3"/>
+						<path fill="var(--deep)" d="M198 3H374L320 56H198Q195 56 195 52V7Q195 3 198 3Z"/>
+						{[0,1,2,3].map(j => (
+							<g transform={`translate(${211 + j * 37} 12)`}>
+								<rect width="29" height="35" rx="3" fill="var(--mid)" />
+								<path d="M7 6v22m7-22v22m7-22v22" stroke="var(--forest)" stroke-width="3"/>
+							</g>
+						))}
+						<path d="M378 31h20" stroke="var(--light)" stroke-width="5"/>
+						<circle cx="421" cy="31" r="8" fill="var(--ice)" />
+					</g>
+				</g>
+			))}
+		</g>
+	)}
+</svg>
+
+<style>
+	.art {
+		--sky: #8dd4f6;
+		--light: #83e1fe;
+		--far: #67a8d9;
+		--mid: #348abb;
+		--deep: #185681;
+		--forest: #0c354f;
+		--ice: #edffff;
+		--haze: #def9ff;
+		width: 100%;
+		aspect-ratio: 2;
+		border-radius: 1rem;
+		border: 1px solid var(--rule);
+	}
+	.egg {
+		--sky: #c3b7f9;
+		--light: #e6c4ff;
+		--far: #ae89e8;
+		--mid: #9561ce;
+		--deep: #623f9d;
+		--forest: #39265f;
+		--ice: #fff6e9;
+		--haze: #fee2ff;
+	}
+	.servers {
+		--sky: #ffc08c;
+		--light: #ffd286;
+		--far: #eb9857;
+		--mid: #c96a39;
+		--deep: #884136;
+		--forest: #432834;
+		--ice: #fff8cc;
+		--haze: #ffe5c9;
+	}
+	:global([data-theme="dark"]) .terminal {
+		--sky: #062442;
+		--light: #67e1f6;
+		--far: #307da1;
+		--mid: #13658e;
+		--deep: #0c395e;
+		--forest: #051c35;
+		--haze: #66b9de;
+	}
+	:global([data-theme="dark"]) .egg {
+		--sky: #231747;
+		--light: #d1a5ff;
+		--far: #8659c8;
+		--mid: #7c4bc0;
+		--deep: #492e86;
+		--forest: #23184b;
+		--haze: #bd92f3;
+	}
+	:global([data-theme="dark"]) .servers {
+		--sky: #371f37;
+		--light: #ffba65;
+		--far: #b95e44;
+		--mid: #a54d2b;
+		--deep: #64303a;
+		--forest: #301e30;
+		--haze: #ffae7b;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.front, .middle, .shards, .prompt { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+		:global(.project:is(:hover, :focus-within)) .front { transform: translateY(-12px); }
+		:global(.project:is(:hover, :focus-within)) .middle { transform: translateY(-6px); }
+		:global(.project:is(:hover, :focus-within)) .terminal .front { transform: translate(-10px, 10px); }
+		:global(.project:is(:hover, :focus-within)) .prompt { transform: translateX(12px); }
+		:global(.project:is(:hover, :focus-within)) .shards { transform: translateY(-19px); }
+	}
+</style>

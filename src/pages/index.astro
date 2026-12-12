@@ -3,204 +3,345 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
-import ilianaImage from "../assets/images/Iliana.jpg";
-import familyImage from "../assets/images/Family.jpg";
-import profileImage from "../assets/images/Alex.jpg";
+import Icon from "../components/Icon.astro";
+import Landscape from "../components/Landscape.astro";
+import Northwind from "../components/Northwind.astro";
+import Contact from "../components/Contact.astro";
+import ProjectArt from "../components/ProjectArt.astro";
+import { profiles, email } from "../data/contact";
+import { featured } from "../data/projects";
+import portrait from "../assets/images/Alex.jpg";
+import iliana from "../assets/images/Iliana.jpg";
+import family from "../assets/images/Family.jpg";
 
-// All of the page's words live here so a copy pass never has to touch markup.
-const copy = {
-	hero: {
-		current: "Operations Manager at Umbrella IT",
-		roles: "Father, operations manager, sysadmin, builder.",
-		intro: "I lead MSP operations and build the automation, PostgreSQL entity graphs, and governed AI agents that work on our live operational tools.",
-	},
-	featured: {
-		heading: "For family and friends",
-	},
-	projectsTeaser: {
-		heading: "Tools I build and run",
-		// No project count here on purpose: it went stale every time a card
-		// was added or cut. The projects page computes its own.
-		body: "PowerShell toolkits, an agent-authoring desktop app, the AI harness I run every day, upstream fixes to open-source M365 tooling, financial signals software, and the homelab underneath it all.",
-		cta: "See the projects",
-	},
-	aboutTeaser: {
-		heading: "Background and shipped work",
-		body: "My resume and working principles: MSP operations, cybersecurity, and Theory-of-Constraints strategy, through PostgreSQL entity graphs, cloud infrastructure, production AI agents, and pro-bono nonprofit work.",
-		cta: "Read my background",
-	},
-	statement: "Find the one constraint holding the operation back. Until it moves, every other improvement is an illusion.",
-	connect: {
-		heading: "Where to find me",
-	},
-};
-
-const donationLink = {
-	title: "Iliana's College Fund",
-	url: "https://www.ugift529.com/gifttpl/ugift/create/viewGiftCodeDetails.cs?ugiftcode=X9V-A82",
-	body: 'Gift code <b class="font-mono">X9V-A82</b>. This is a <b>Schwab 529 Education Plan</b>, so the money can only go to education expenses. Thank you for helping support Iliana\'s future.',
-	cta: "Open the gift page",
-	image: ilianaImage,
-	alt: "Iliana",
-};
-
-const familyLink = {
-	title: "Our Family Media",
-	url: "https://family.ivantsov.tech",
-	body: "Our family's photos, videos, and memories in one place, running on <b>Jellyfin</b>. You need a login to get in. If you are a family member and need help, reach out to me directly.",
-	cta: "Open the family library",
-	image: familyImage,
-	alt: "The Ivantsov family",
-};
-
-const connectLinks = [
+const social = [...profiles, { name: "Email Alex", icon: "mail", url: `mailto:${email}` }] as const;
+const giftCode = "X9V-A82";
+const familyLinks = [
 	{
-		title: "Umbrella IT Solutions",
-		url: "https://umbrellaitgroup.com",
-		subtitle: "My day job in MSP operations",
-		domain: "umbrellaitgroup.com",
+		title: "Iliana's college fund",
+		url: `https://www.ugift529.com/gifttpl/ugift/create/viewGiftCodeDetails.cs?ugiftcode=${giftCode}`,
+		code: giftCode,
+		body: "You can contribute to Iliana's Schwab 529 education plan through Ugift. Thank you for helping her get a head start.",
+		cta: "Open Ugift",
+		image: iliana,
+		alt: "Iliana",
 	},
 	{
-		title: "GitHub",
-		url: "https://github.com/Exploitacious",
-		subtitle: "MSP resources and personal projects",
-		domain: "github.com/Exploitacious",
-	},
-	{
-		title: "LinkedIn",
-		url: "https://www.linkedin.com/in/alex-ivan-sov/",
-		subtitle: "Work history and professional profile",
-		domain: "linkedin.com/in/alex-ivan-sov",
+		title: "Family photos and videos",
+		url: "https://family.ivantsov.tech",
+		body: "I keep our photos and videos in a private Jellyfin library. If you're family and need a login, send me a note.",
+		cta: "Open the family library",
+		image: family,
+		alt: "The Ivantsov family",
 	},
 ];
 ---
 
-<Layout title="Alex Ivantsov | ivantsov.tech">
+<Layout title="Alex Ivantsov | Operations manager, sysadmin and builder">
 	<Nav currentPath="/" />
-
 	<main id="main">
-		<!-- Hero: the one bold moment on the site. It continues the dark nav
-		     band, and the studio portrait's own dark backdrop is masked into
-		     it so the photo has no frame. Everything below is paper. -->
-		<section class="bg-band text-band-ink overflow-hidden">
-			<div class="relative mx-auto max-w-6xl px-5 md:px-8 grid md:grid-cols-12 md:gap-8 items-end">
-				<div class="md:col-span-7 relative z-10 pt-10 md:pt-24 pb-14 md:pb-24 order-2 md:order-1 -mt-24 md:mt-0">
-					<p class="text-sm text-band-muted mb-5 flex items-center gap-2">
-						<span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-cyan" aria-hidden="true"></span>
-						{copy.hero.current}
+		<section class="hero" aria-label="Introduction">
+			<Landscape />
+			<div class="shell hero-inner">
+				<div class="intro">
+					<div class="greeting">
+						<Image src={portrait} width={144} height={144} loading="eager" alt="" transition:name="profile" />
+						<span>Hey, I'm</span>
+					</div>
+					<h1>Alex Ivantsov<span>.</span></h1>
+					<p>
+						Dad, sysadmin, and builder. I run operations at
+						<a href="https://umbrellaitgroup.com">Umbrella IT Group</a> and write the tools I wish I'd had on the help desk.
 					</p>
-					<h1 class="display text-[clamp(3.5rem,9.5vw,7.25rem)] font-semibold leading-[0.88] text-white">
-						Alex<br />Ivantsov
-					</h1>
-					<p class="mt-7 text-xl md:text-2xl text-band-ink">{copy.hero.roles}</p>
-					<p class="mt-4 text-lg text-band-muted max-w-[46ch]">{copy.hero.intro}</p>
-					<div class="mt-9 flex flex-wrap gap-3">
-						<a href="mailto:alex@ivantsov.tech" class="btn btn-cyan">Email me</a>
-						<a href="/projects" class="btn btn-band">See the projects</a>
+					<div class="actions">
+						<a class="btn btn-solid" href="#projects">View projects <Icon name="down" size={19} /></a>
+						<a class="btn btn-quiet" href="/about">More about me</a>
 					</div>
 				</div>
-				<div class="md:col-span-5 order-1 md:order-2 self-stretch flex items-end -mx-5 md:mx-0">
-					<Image
-						src={profileImage}
-						alt="Alex Ivantsov"
-						widths={[400, 700, 1000]}
-						sizes="(min-width: 768px) 40vw, 100vw"
-						loading="eager"
-						transition:name="profile"
-						class="hero-portrait w-full md:w-[120%] max-w-none md:-ml-[10%] md:mt-10"
-					/>
+				<div class="social">
+					{social.map(({ name, icon, url }) => (
+						<a href={url} aria-label={name} title={name}><Icon name={icon} size={23} /></a>
+					))}
 				</div>
 			</div>
 		</section>
 
-		<!-- Family -->
-		<section class="border-t border-rule">
-			<div class="mx-auto max-w-6xl px-5 md:px-8 py-16 md:py-20">
-				<h2 class="display text-3xl md:text-4xl font-semibold mb-10">{copy.featured.heading}</h2>
-				<div class="grid md:grid-cols-2 gap-12">
-					{
-						[donationLink, familyLink].map((item) => (
-							<a href={item.url} target="_blank" rel="noopener noreferrer" class="group block">
-								<Image
-									src={item.image}
-									alt={item.alt}
-									widths={[500, 900]}
-									sizes="(min-width: 768px) 45vw, 90vw"
-									class="w-full aspect-[3/2] object-cover rounded-md"
-								/>
-								<h3 class="mt-5 text-2xl font-semibold group-hover:text-accent transition-colors">
-									{item.title}
-								</h3>
-								<p class="mt-2 text-muted leading-relaxed [&_b]:text-ink [&_b]:font-semibold" set:html={item.body} />
-								<span class="link mt-3 inline-block text-sm font-medium">{item.cta}</span>
-							</a>
-						))
-					}
+		<section class="shell projects" id="projects">
+			<div class="section-top">
+				<h2 class="display section-heading">Selected projects</h2>
+				<a href="/projects" class="more">All projects <Icon name="arrow" size={19} /></a>
+			</div>
+			<div class="grid md:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-10">
+				{featured.map(project => (
+					<a class="project" href={`/projects#${project.id}`}>
+						<ProjectArt art={project.art} />
+						<h3>{project.name}<Icon name="upRight" size={20} /></h3>
+						<p>{project.summary}</p>
+					</a>
+				))}
+			</div>
+		</section>
+
+		<section class="story bg-surface">
+			<div class="shell">
+				<div>
+					<h2 class="display section-heading">One client, <br />eight names.</h2>
+					<p>
+						Our ticketing system calls a client one thing. Billing calls them
+						something else. I built a way for our engineers to look up a client
+						once and find their records across eight systems.
+					</p>
+					<a class="more" href="/about#one-record">See how it works <Icon name="arrow" size={18} /></a>
 				</div>
+				<Northwind />
 			</div>
 		</section>
 
-		<!-- Work -->
-		<section class="border-t border-rule">
-			<div class="mx-auto max-w-6xl px-5 md:px-8">
-				{
-					[
-						{ ...copy.projectsTeaser, href: "/projects" },
-						{ ...copy.aboutTeaser, href: "/about" },
-					].map((item, i) => (
-						<a
-							href={item.href}
-							class:list={[
-								"group grid md:grid-cols-12 gap-4 md:gap-12 py-12 md:py-16",
-								i > 0 && "border-t border-rule",
-							]}
-						>
-							<h2 class="md:col-span-5 display text-4xl md:text-5xl font-semibold group-hover:text-accent transition-colors">
-								{item.heading}
-							</h2>
-							<div class="md:col-span-7">
-								<p class="text-lg text-muted leading-relaxed prose-measure">{item.body}</p>
-								<span class="link mt-4 inline-block font-medium">{item.cta}</span>
-							</div>
-						</a>
-					))
-				}
+		<section class="shell family" id="family">
+			<h2 class="display section-heading">For family and friends</h2>
+			<div class="family-cards">
+				{familyLinks.map(item => (
+					<article>
+						<div class="photo">
+							<Image src={item.image} alt={item.alt} widths={[480, 800, 1200]} sizes="(min-width: 640px) 350px, 95vw" class:list={{ iliana: item.code }} />
+						</div>
+						<div class="family-copy">
+							<h3>{item.title}</h3>
+							<p>{item.body}</p>
+							{item.code && (
+								<div class="gift">
+									<code>{item.code}</code>
+									<button type="button" aria-label="Copy Ugift code">
+										<Icon name="copy" size={16} />
+									</button>
+									<span role="status"></span>
+								</div>
+							)}
+							<a href={item.url} class="more">{item.cta} <Icon name="upRight" size={17} /></a>
+						</div>
+					</article>
+				))}
 			</div>
 		</section>
 
-		<!-- Statement -->
-		<section class="bg-surface">
-			<div class="mx-auto max-w-6xl px-5 md:px-8 py-20 md:py-28">
-				<p class="display text-3xl md:text-5xl font-medium leading-[1.12] max-w-[24ch]">
-					{copy.statement}
-				</p>
-				<a href="/about#principles" class="link mt-8 inline-block text-sm font-medium">How I think about the work</a>
-			</div>
-		</section>
-
-		<!-- Connect -->
-		<section id="connect" class="mx-auto max-w-6xl px-5 md:px-8 pt-16 md:pt-20">
-			<h2 class="display text-3xl md:text-4xl font-semibold mb-8">{copy.connect.heading}</h2>
-			<ul class="border-t border-rule">
-				{
-					connectLinks.map((link) => (
-						<li class="border-b border-rule">
-							<a
-								href={link.url}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="row-hover group grid grid-cols-1 md:grid-cols-12 gap-1 md:gap-6 px-2 -mx-2 py-5 items-baseline"
-							>
-								<span class="md:col-span-4 text-xl font-semibold group-hover:text-accent transition-colors">{link.title}</span>
-								<span class="md:col-span-4 text-muted">{link.subtitle}</span>
-								<span class="md:col-span-4 md:text-right font-mono text-sm text-muted break-all">{link.domain}</span>
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</section>
+		<Contact />
 	</main>
-
 	<Footer />
 </Layout>
+
+<script>
+	document.addEventListener("astro:page-load", () => {
+		const gift = document.querySelector(".gift");
+		if (!gift) return;
+		const code = gift.querySelector("code")!;
+		const status = gift.querySelector("span")!;
+		const button = gift.querySelector("button")!;
+		let reset: number;
+		button.addEventListener("click", async () => {
+			try {
+				await navigator.clipboard.writeText(code.innerText);
+				status.textContent = "Copied";
+			} catch {
+				window.getSelection()?.selectAllChildren(code);
+				status.textContent = "Copy manually";
+			}
+			window.clearTimeout(reset);
+			reset = window.setTimeout(() => status.textContent = "", 4000);
+		});
+	});
+</script>
+
+<style>
+	.hero { position: relative; isolation: isolate; }
+	.hero-inner {
+		min-height: clamp(41.5rem, 50.5vw, 52rem);
+		padding-top: var(--header-height);
+		padding-bottom: 2.75rem;
+		display: grid;
+		grid-template-rows: 1fr auto;
+		align-items: center;
+	}
+	.intro { padding-block: 3rem; }
+	.greeting {
+		display: flex;
+		align-items: center;
+		gap: .9rem;
+		font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+		font-weight: 500;
+		letter-spacing: -.035em;
+	}
+	.greeting img {
+		width: 3.35rem;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		border: 1.5px solid var(--accent);
+	}
+	h1 {
+		font-weight: 650;
+		letter-spacing: -.044em;
+		word-spacing: .04em;
+		font-size: clamp(4rem, 7.35vw, 7rem);
+		line-height: 1.04;
+		margin: 1.15rem 0 1.25rem -.045em;
+	}
+	h1 span { color: var(--accent); }
+	.intro p {
+		font-size: clamp(1.18rem, 1.55vw, 1.45rem);
+		line-height: 1.52;
+		color: #22384b;
+		max-width: min(46vw, 50ch);
+		letter-spacing: -.008em;
+		text-wrap: pretty;
+	}
+	:global([data-theme="dark"]) .intro p { color: #ccd7e3; }
+	.intro p a {
+		white-space: nowrap;
+		font-weight: 550;
+		color: var(--ink);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, var(--accent), transparent 40%);
+		text-underline-offset: 4px;
+		text-decoration-thickness: 1px;
+	}
+	.intro p a:hover { color: var(--accent); }
+	.actions, .social { display: flex; align-items: center; }
+	.actions { gap: .9rem; margin-top: 2.15rem; flex-wrap: wrap; }
+	.actions .btn-quiet {
+		backdrop-filter: blur(8px);
+		background-color: color-mix(in srgb, var(--paper) 38%, transparent);
+	}
+	.social { margin-left: -.625rem; gap: .35rem; }
+	.social a {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		color: var(--muted);
+		transition: color .2s, transform .2s;
+	}
+	.social a:hover { transform: translateY(-3px); color: var(--accent); }
+	.intro > * { animation: enter .65s cubic-bezier(.22,1,.36,1) backwards; }
+	.intro h1 { animation-delay: .075s; }
+	.intro p { animation-delay: .15s; }
+	.intro .actions { animation-delay: .225s; }
+	@keyframes enter {
+		from { opacity: 0; transform: translateY(16px); }
+	}
+	.projects { padding-block: clamp(2rem, 3.7vw, 4rem) clamp(4rem, 7.2vw, 7rem); }
+	.section-top, .project h3 {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.section-top { margin-bottom: 2rem; flex-wrap: wrap; }
+	h3 :global(svg) { transition: transform .22s; }
+	h3 {
+		margin-block: 1.25rem .55rem;
+		font-size: clamp(1.36rem, 1.85vw, 1.8rem);
+		font-weight: 610;
+		line-height: 1.2;
+		letter-spacing: -.035em;
+	}
+	h3 :global(svg) { color: var(--muted); }
+	.project:hover h3, .project:hover h3 :global(svg) { color: var(--accent); }
+	.project:hover h3 :global(svg) { transform: translate(2px, -2px); }
+	.project p, .family p {
+		color: var(--muted);
+		line-height: 1.6;
+		text-wrap: balance;
+		max-width: 56ch;
+	}
+	.family { padding-block: clamp(3.5rem, 6vw, 6rem); }
+	.family-cards {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+		margin-top: 2rem;
+	}
+	.family article {
+		display: grid;
+		grid-template-columns: 38% 1fr;
+		border-radius: 1rem;
+		border: 1px solid var(--rule);
+		overflow: hidden;
+	}
+	.family-copy { padding: clamp(1.25rem, 2.1vw, 2rem); align-self: center; }
+	.family h3 { margin-top: 0; font-size: clamp(1.4rem, 1.75vw, 1.65rem); }
+	.family p { text-wrap: pretty; }
+	.family .more { margin-top: .5rem; }
+	.photo { position: relative; min-height: 19rem; overflow: hidden; }
+	.photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 42% 35%; }
+	.photo .iliana { object-position: 95% 40%; transform: scale(1.18); transform-origin: 86% 56%; }
+	.gift { display: flex; align-items: center; margin-top: .9rem; }
+	.gift code, .gift button { background: var(--surface); border: 1px solid var(--rule); }
+	.gift code { border-radius: .55rem 0 0 .55rem; padding-inline: .7rem; line-height: 2.625rem; font-size: .95rem; user-select: all; }
+	.gift button {
+		display: grid;
+		place-items: center;
+		height: 2.75rem;
+		min-width: 2.75rem;
+		border-radius: 0 .55rem .55rem 0;
+		border-left: none;
+		color: var(--accent);
+	}
+	.gift button:hover { background: var(--rule); }
+	.gift span { font-size: .84rem; padding-left: .65rem; color: var(--accent); }
+	@media (scripting: none) {
+		.gift button { display: none; }
+		.gift code { border-radius: .55rem; }
+	}
+	.story { padding-block: 2.75rem; border-block: 1px solid var(--rule); }
+	.story .shell { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 2rem; }
+	.story .more { margin-top: .9rem; }
+	.story p {
+		max-width: 39ch;
+		text-wrap: pretty;
+		font-size: clamp(1.08rem, 1.4vw, 1.25rem);
+		line-height: 1.55;
+		margin-top: 1.25rem;
+		color: var(--muted);
+	}
+	@media (min-width: 55.01rem) and (max-width: 68rem) {
+		h1 { font-size: clamp(3.2rem, 6.4vw, 4.4rem); }
+		.intro p { max-width: 46vw; font-size: 1.125rem; }
+	}
+	@media (max-width: 74rem) {
+		.family-cards { grid-template-columns: 1fr; }
+		.photo { min-height: 17rem; }
+		.family article { grid-template-columns: min(38%, 18rem) 1fr; }
+		.family-copy { padding: 2rem; }
+		.photo .iliana { transform: scale(1.42); transform-origin: 86% 51%; }
+	}
+	@media (max-width: 66rem) {
+		.story .shell { grid-template-columns: 1fr; gap: 2rem; }
+		.story br { display: none; }
+		.story p { max-width: 60ch; }
+	}
+	@media (max-width: 55rem) {
+		.hero-inner { padding-bottom: .75rem; }
+		.intro { padding: 2.5rem 0 calc(max(20rem, 56vw) + .75rem); }
+		.greeting img { width: 2.85rem; }
+		h1 { font-size: min(13.45vw, 5rem); margin-block: .9rem 1rem; }
+		.intro p { max-width: 50ch; text-wrap: pretty; font-size: clamp(1.08rem, 2.7vw, 1.25rem); }
+		.actions { gap: .6rem; margin-top: 1.6rem; }
+		.actions .btn { font-size: .93rem; padding-inline: 1.05rem; gap: .55rem; min-height: 2.95rem; }
+		.social { gap: .1rem; }
+		.social a { color: var(--ink); }
+	}
+	@media (max-width: 47.99rem) {
+		.section-top { margin-bottom: 1.25rem; gap: .5rem; }
+		.section-top .more { font-size: .9rem; gap: .35rem; }
+		.section-heading { font-size: clamp(1.55rem, 7.1vw, 2.25rem); }
+		.story .more { margin-top: .45rem; }
+	}
+	@media (max-width: 39.99rem) {
+		.family article { grid-template-columns: 1fr; }
+		.family-copy { padding: 1.25rem; }
+		.photo { min-height: 0; height: clamp(13rem, 61vw, 18rem); }
+		.photo .iliana { object-position: 95% 55%; transform: scale(1.51); transform-origin: 98% 68%; }
+	}
+	@media (max-width: 23rem) {
+		.actions .btn { padding-inline: .65rem; font-size: .85rem; }
+	}
+</style>

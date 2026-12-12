@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Footer from "../components/Footer.astro";
 import Nav from "../components/Nav.astro";
 ---
 
@@ -8,10 +9,10 @@ import Nav from "../components/Nav.astro";
 	description="Privacy policy for the Ivantsov personal-assistant SMS service."
 >
 	<Nav />
-	<main class="px-6 pt-24 md:pt-36 pb-16">
+	<main id="main" class="shell pt-14 md:pt-20 pb-16 leading-relaxed">
 		<article class="max-w-3xl mx-auto space-y-6">
-			<h1 class="text-3xl font-semibold">SMS Privacy Policy</h1>
-			<p class="text-sm opacity-[0.78]">Personal-Assistant Messaging Service — Alex Ivantsov, Sole Proprietor. Last updated: July 28, 2026.</p>
+			<h1 class="display text-4xl md:text-5xl">SMS Privacy Policy</h1>
+			<p class="text-[.875rem] text-muted">Personal-Assistant Messaging Service — Alex Ivantsov, Sole Proprietor. Last updated: July 28, 2026.</p>
 
 			<h2 class="text-xl font-semibold pt-4">What this service is</h2>
 			<p>
@@ -59,9 +60,10 @@ import Nav from "../components/Nav.astro";
 				or contact <a href="mailto:alex@ivantsov.tech" class="underline">alex@ivantsov.tech</a>.
 			</p>
 
-			<p class="pt-4 text-sm opacity-[0.78]">
+			<p class="pt-4 text-[.875rem] text-muted">
 				See also the <a href="/sms-terms" class="underline">SMS Terms &amp; Conditions</a>.
 			</p>
 		</article>
 	</main>
+	<Footer />
 </Layout>
